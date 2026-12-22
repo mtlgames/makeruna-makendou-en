@@ -17,7 +17,7 @@ BLOCKS = {  # name: (first byte, end, table, list); all in bank $00, which the r
     "dialogue": (0x3151, 0x4093, "jp.tbl", "strings.tsv"),
     "speeches": (0x4986, 0x4E68, "jp_speech.tbl", "speeches.tsv"),
 }
-SPARE = (0x64C0, 0x7FC0)  # unused FF bytes in bank $00; the FFs before it end a wave table (docs/re/text.md "Free space")
+SPARE = (0x64C0, 0x7C80)  # unused FF bytes in bank $00, up to the staff roll of asm/text.asm; the FFs before it end a wave table (docs/re/text.md "Free space")
 KANA_TILES = 0x40700  # 8x8 kana of the speech font, tile $70 on; the English speeches put ASCII there
 LOGO = (0x3E1CD, 25, 14)  # title logo tilemap: file offset, columns, rows of 16-bit words
 LETTERS = [c for c in fonts.ASCII if chr(c) not in "{}[]"]  # those four are markup in script/

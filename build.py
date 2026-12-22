@@ -17,6 +17,15 @@ OUT = ROOT / "build" / "makendou_en.sfc"
 ASAR = ROOT / "tools" / "asar" / "asar.exe"
 
 
+def staff_roll(rom):
+    """The staff roll ($00:AE53, already English) with its three clipped headings completed (docs/decisions.md D13)."""
+    roll = rom[0x2E53:0x3132]
+    for heading in (b"EXECUTIVE PRODUCE", b"ASSISTANT PRODUCE", b"SOUND COMPOSE"):
+        assert roll.count(heading + b"\xfe") == 1
+        roll = roll.replace(heading, heading + b"R")
+    return roll
+
+
 def build(text, out=OUT):
     """Write the ROM with these texts, {block: {id: text}}."""
     out.unlink(missing_ok=True)  # a failed build must not leave the last one
@@ -25,6 +34,7 @@ def build(text, out=OUT):
         (ROOT / "build" / f"{name}.bin").write_bytes(data)
     (ROOT / "build" / "cards.bin").write_bytes(gfx.cards())
     rom, work = SRC.read_bytes(), out.with_suffix(".tmp")
+    (ROOT / "build" / "staff.bin").write_bytes(staff_roll(rom))
     work.write_bytes(repack(rom, gfx.redraw(unpack(rom)) | text))
     subprocess.run([ASAR, "--fix-checksum=off", ROOT / "asm" / "text.asm", work], check=True)
     out.write_bytes(snes_checksum(work.read_bytes())[0])

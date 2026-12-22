@@ -40,6 +40,18 @@ CardRows:
 	db $9C, $9D, $9E, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $A6, $A7, $A8, $A9
 	db $AA, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $FF
 
+; ---- staff roll: three headings got a letter longer, so the text moved; these are its only readers (bank $00 data)
+org $1E98B9
+	lda.w Staff,x		; was $AE53,x
+org $1E9987
+	lda.w Staff,y		; was $AE53,y
+org $1E99BC
+	lda.w Staff,y		; was $AE53,y
+org $00FC80				; the end of SPARE in tools/romparts.py
+Staff:
+	incbin "../build/staff.bin"
+assert pc() <= $00FFC0
+
 org $1EDEEB
 ; X = letter * 16, Y = offset of its upper tile in the box buffer, $0D98 = pixels to shift right
 ; $34 -> buffer, $2C -> the tile to the right

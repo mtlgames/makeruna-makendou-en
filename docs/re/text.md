@@ -53,7 +53,7 @@ Room was measured in the game with the marker build: `docs/boxes.tsv`, shots in 
 
 - **Dialogue:** a code `$0120`-`$017E` is an ASCII letter (`4101` = A in the file), drawn proportionally by the hook; `$0000`-`$00FF` still draw the Japanese glyphs, so both languages build side by side. Two letters a step, so English takes as long as Japanese. In an English line `$0D9C` holds the pen in pixels instead of the column. A letter past 192 px starts a new line (mid-word: `batches.py` refuses such lines). Always colour 3, whatever `{color}` says.
 - **Speeches:** one byte = ASCII + `$50`, in tiles `$70`-`$CE`, where the kana were. So all speeches are English or none; the build refuses a mix. The bubble grows from 10 to 20 columns to the left (round 2's Mai: both ways) and the tail stays; 4 frames a character instead of 6.
-- **Text room:** each block first, then `$00:E4C0`-`$00:FFBF` (`SPARE` in `tools/romparts.py`). Every pointer is rewritten; the two unused strings have none.
+- **Text room:** each block first, then `$00:E4C0`-`$00:FC7F` (`SPARE` in `tools/romparts.py`). Every pointer is rewritten; the two unused strings have none.
 
 | Hook | Replaces | Does |
 |---|---|---|
@@ -62,6 +62,7 @@ Room was measured in the game with the marker build: `docs/boxes.tsv`, shots in 
 | `$1E:B6C0` | `LDA #$0000` | `BubbleClear`: clears the wider area |
 | `$1E:B70A` | `JSR $B727` | `BubbleLine`: text start moved left |
 | `$1E:B735` | `LDA #$0006` | frames a character |
+| `$1E:98B9`, `$9987`, `$99BC` | `LDA $AE53,x/y` | read the moved staff roll |
 
 New code, widths and glyphs: `$1E:DEEB` on, 1.9 KB. No game code jumps between the bytes of a hook (each is one instruction).
 
@@ -71,13 +72,14 @@ New code, widths and glyphs: `$1E:DEEB` on, 1.9 KB. No game code jumps between t
 
 - Menus, HUD, GAME OVER, TIME UP, ROUND n: `$00:C093`-`C33B`. Staff roll: `$00:AE4A`-`B134` (`FE` newline). Cast roll with romanised enemy names: `$00:C46E`-`C620`. TRY NORMAL MODE: `$00:C45E`.
 - PAD TEST screen (`$1E:8275`, from CONFIGURATION): strings at `$00:A9C5`-`AB50`, verified on screen (scene `cfg_pad`). The rest of the leftover Affect test menu (`$00:A886`-`A9C4`) has no caller found (guess).
-- Original spellings worth a decision in phase 6: `EXECUTIVE PRODUCE`, `ASSISTANT PRODUCE`, `SOUND COMPOSE`, `MONITER`.
+- Staff roll, verified in the emulator: read only by `$1E:98B9` (`LDA abs,x`), `$1E:9987` and `$1E:99BC` (`LDA abs,y`). `$0DD0` flips on each showing: even = the roll scrolls, odd = page by page. The build moves it to `$00:FC80` (`Staff` in `asm/text.asm`, text from `staff_roll` in `build.py`) with `EXECUTIVE PRODUCER`, `ASSISTANT PRODUCER`, `SOUND COMPOSER` (originally without the R; D13). The old copy stays; `$00:B131` on is other data (`$1E:97CD`).
+- `MONITER` is only in the unreachable test menu: left alone.
 
 ## Free space
 
 | Range | Bytes | State |
 |---|---|---|
-| `$00:E4C0`-`$00:FFBF` (file `0064C0`) | 6,912 | verified, holds text. The FFs at `$E4B8`-`$E4BA` are not free: they end the wave table `$1E:D7A7` copies in rounds 3 and 7, the cast and staff rolls |
+| `$00:E4C0`-`$00:FFBF` (file `0064C0`) | 6,912 | verified, holds text, and from `$00:FC80` the staff roll. The FFs at `$E4B8`-`$E4BA` are not free: they end the wave table `$1E:D7A7` copies in rounds 3 and 7, the cast and staff rolls |
 | `$1E:DEEB`-`$1E:FFFF` (file `0F5EEB`) | 8,469 | verified, holds `asm/text.asm` with the round-title tiles; about 320 bytes left |
 | `$17:C800`-`$17:FFFF` (file `0BC800`) | 14,336 | FF, candidate |
 | `$06:90D4`-`$06:9FFF` (file `0310D4`) | 3,884 | FF, candidate |

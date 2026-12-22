@@ -1,4 +1,4 @@
-"""Phase 5: the English engine. A marker build fills every box exactly, every pointer reaches its string, and nothing else changes."""
+"""The English engine. A marker build fills every box exactly; in it and in the real build every pointer reaches its string and nothing else changes."""
 import re
 import subprocess
 import sys
@@ -9,46 +9,56 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 import fonts  # noqa: E402
+import romdiff  # noqa: E402
 from batches import lines, width_problems  # noqa: E402
-from extract import load  # noqa: E402
+from extract import load, texts  # noqa: E402
 from marker import TORTURE, build, markers  # noqa: E402
 from romparts import BLOCKS, KANA_TILES, LETTERS, SPARE, owned, repack, rows, sites, table, unpack  # noqa: E402
 
 ROM = (ROOT / "rom" / "Makeruna! Makendou (Japan).sfc").read_bytes()
 HOOKS = {0xF106D: "AD9C0D", 0xF367B: "A9E630", 0xF36C0: "A90000", 0xF370A: "2027B7", 0xF3735: "A90600",
          0xF1EDB: "A28C03", 0xF1EDE: "A00A00", 0xF1F02: "A03F01", 0xF1F05: "BF00F0", 0xF1F06: "00F006", 0xF1F1D: "A08002",
-         0xF1F34: "A28C03", 0xF1F40: "A2CC03"}  # file offset: original
+         0xF1F34: "A28C03", 0xF1F40: "A2CC03", 0xF18B9: "BD53AE", 0xF1987: "B953AE", 0xF19BC: "B953AE"}  # file offset: original
 TITLES = [(0x81D6, 0x81E4), (0x4135, 0x417D)]  # tile offsets; layout pointers and the one layout
 CODE = (0xF5EEB, 0xF8000)  # free space of asm/text.asm
+STAFF = (SPARE[1], 0x7FC0)  # the staff roll of asm/text.asm
 
 
-@pytest.fixture(scope="module")
-def built(tmp_path_factory):
-    out = tmp_path_factory.mktemp("rom") / "marker.sfc"
-    build(markers(), out)
-    return out.read_bytes()
+@pytest.fixture(scope="module", params=[markers, texts], ids=["marker", "english"])
+def made(request, tmp_path_factory):
+    """(texts, the ROM built with them)"""
+    text, out = request.param(), tmp_path_factory.mktemp("rom") / "out.sfc"
+    build(text, out)
+    return text, out.read_bytes()
 
 
-def test_every_pointer_reaches_its_string(built):
-    for name, texts in markers().items():
+def test_every_pointer_reaches_its_string(made):
+    text, built = made
+    for name in BLOCKS:
         codes = table(name, english=True)
         for r in rows(BLOCKS[name][3]):
             for site in sites(r):
                 at = int.from_bytes(built[site:site + 2], "little") - 0x8000
-                assert codes.decode(built, at)[0] == texts[r["id"]]
+                assert codes.decode(built, at)[0] == text[name][r["id"]]
 
 
-def test_only_text_font_and_hooks_change(built):
+def test_only_text_font_and_hooks_change(made):
+    built = made[1]
     for at, old in HOOKS.items():
         assert ROM[at:at + 3] == bytes.fromhex(old) != built[at:at + 3]
-    for lo, hi in (SPARE, CODE):
+    for lo, hi in (SPARE, STAFF, CODE):
         assert set(ROM[lo:hi]) == {0xFF}
-    allowed = [*owned(), *TITLES, SPARE, CODE, (KANA_TILES, KANA_TILES + 95 * 16), *((at, at + 3) for at in HOOKS)]
-    free = bytearray(len(ROM))
-    for lo, hi in allowed:
-        free[lo:hi] = b"\1" * (hi - lo)
-    assert len(built) == len(ROM) and not [hex(i) for i in range(len(ROM)) if ROM[i] != built[i] and not free[i]]
+    allowed = [*owned(), *TITLES, SPARE, STAFF, CODE, (KANA_TILES, KANA_TILES + 95 * 16), *((at, at + 3) for at in HOOKS)]
+    assert len(built) == len(ROM) and not romdiff.check(ROM, built, [range(lo, hi) for lo, hi in allowed], [])[0]
     assert built[CODE[0]:CODE[0] + 1] == b"\xbf"  # DrawLetter, where tools/debug/warp.lua expects it
+
+
+def test_staff_roll_moved_with_its_headings_completed(made):
+    built = made[1]
+    at = {int.from_bytes(built[site + 1:site + 3], "little") - 0x8000 for site in (0xF18B9, 0xF1987, 0xF19BC)}
+    assert at == {STAFF[0]}
+    new, old = (r[lo:r.index(b"\xff", lo)].split(b"\xfe") for r, lo in ((built, STAFF[0]), (ROM, 0x2E53)))
+    assert [b for a, b in zip(old, new, strict=True) if a != b] == [b"EXECUTIVE PRODUCER", b"ASSISTANT PRODUCER", b"SOUND COMPOSER"]
 
 
 def test_marker_lines_fill_their_boxes():
