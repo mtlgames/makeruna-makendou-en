@@ -17,4 +17,8 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md: a run of FF bytes that looks free can start with the end of a table: log reads of the candidate range over every scene (`warp.lua` `TRAP`) on the original ROM, with a known-used range in the same run as proof that the hook fires. Here a 512-byte wave table ended in three FFs.
 - pipeline.md: a string viewer that takes addresses from the ROM's own pointers instead of the extraction list works on every build, moved text included.
 - emulator-qa.md: a speech box the game closes at once is gone in the state's final shot; take a shot at the "text complete" hook too.
+- graphics.md: keep redraws as text, one hex digit a pixel per file: the build needs no PNG reader, diffs are readable, and a test can compare the ROM's picture with the file. The drawing script (Pillow, fonts) runs only when the art changes.
+- graphics.md: sprite art lies in 16x16 blocks, so a picture's tiles are not next to each other in the ROM: match each 8x8 cell of a shot against the whole sprite bank (colour 0 = don't care) before writing down a range; the recon range missed 2 of 8 tiles.
+- graphics.md: vertical signs 16 px wide: three short words stacked ("NO / WAY / OUT") in 3 px capitals read better than one word turned or stacked letter by letter.
+- setup.md: on a script of 45 strings a translator batch is overhead; one session translates, and one review brief that covers both the line review and the story pass is enough.
 - pipeline.md: `boxes.py` counts a header line in TEXT.tsv as a string: start it with `#`.

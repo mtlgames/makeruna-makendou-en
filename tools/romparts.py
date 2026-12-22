@@ -19,6 +19,7 @@ BLOCKS = {  # name: (first byte, end, table, list); all in bank $00, which the r
 }
 SPARE = (0x64C0, 0x7FC0)  # unused FF bytes in bank $00; the FFs before it end a wave table (docs/re/text.md "Free space")
 KANA_TILES = 0x40700  # 8x8 kana of the speech font, tile $70 on; the English speeches put ASCII there
+LOGO = (0x3E1CD, 25, 14)  # title logo tilemap: file offset, columns, rows of 16-bit words
 LETTERS = [c for c in fonts.ASCII if chr(c) not in "{}[]"]  # those four are markup in script/
 
 
@@ -47,6 +48,7 @@ def owned():
         yield from ((at, at + 2) for r in rows(tsv) for at in sites(r))
     for r in rows("graphics.tsv"):
         yield from spans(r)
+    yield LOGO[0], LOGO[0] + LOGO[1] * LOGO[2] * 2
     yield 0x7FDC, 0x7FE0
 
 
@@ -72,13 +74,15 @@ def is_english(name, texts):
 
 
 def unpack(rom):
-    """{block: {string id: text}} plus "gfx": {row id: [one list of 64 colour indices per tile]}."""
+    """{block: {string id: text}} plus "gfx": {row id: [one list of 64 colour indices per tile]} and "logo_map": [word]."""
     parts = {name: {r["id"]: table(name).decode(rom, int(r["file"], 16))[0] for r in rows(tsv)}
              for name, (_, _, _, tsv) in BLOCKS.items()}
     parts["gfx"] = {}
     for r in rows("graphics.tsv"):
         fmt = f"snes{r['bpp']}"
         parts["gfx"][r["id"]] = [decode(fmt, rom[at:at + SIZE[fmt]]) for lo, hi in spans(r) for at in range(lo, hi, SIZE[fmt])]
+    at, cols, lines = LOGO
+    parts["logo_map"] = [int.from_bytes(rom[i:i + 2], "little") for i in range(at, at + cols * lines * 2, 2)]
     return parts
 
 
@@ -107,4 +111,5 @@ def repack(rom, parts):
         for lo, hi in spans(r):
             for at in range(lo, hi, SIZE[fmt]):
                 rom[at:at + SIZE[fmt]] = encode(fmt, next(tiles))
+    rom[LOGO[0]:LOGO[0] + LOGO[1] * LOGO[2] * 2] = b"".join(w.to_bytes(2, "little") for w in parts["logo_map"])
     return snes_checksum(rom)[0]

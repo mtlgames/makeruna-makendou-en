@@ -10,6 +10,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 
 ## Style rules
 - Punctuation map: 「」 -> "...", （） -> (...), …… -> ..., ！？ -> !?, ～ -> drawn-out vowel or a dash.
+- Speaker lines: `Name: text`, no quote marks, no indent on the lines that follow. Thoughts in (...).
+- Boss voices: 2 enka diva (こぶし: fist and vocal warble); 3 goldfish, ギョ -> "glub"; 5 owl with folksy patter (Kansai in Japanese), "Hoo hoo"; 6 haughty tennis lady, "my dear"; 7 grand villain who then clowns.
 - Comedy: keep the punch of jokes and puns; the round titles are all jokes (docs/re/graphics.md).
 - Mai: blunt, lively high-schooler, casual slang. Doro: over-polite, dry salesman's patter. Father: gruff, one line.
 
@@ -26,8 +28,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 美我破波羅（うつくしがははら）学園 | Utsukushigahahara Academy | | pun on 美ヶ原 with fierce kanji | |
-| 山奥 / やまおく | Yamaoku | | station; also plain "deep in the mountains" | |
-| まち | Machi | | next stop; "town" | |
+| やまおく | Yamaoku | | station name (the sign also has it as 山奥); in prose 山奥 is "way up in the mountains" | |
+| まち | Town | | next stop on the sign: the joke is a line from "deep in the mountains" to "town" | Machi |
 
 ## Items / skills / terms
 | JP | EN | max | notes | Avoid |
@@ -36,6 +38,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 妖怪 | yokai | | | ghost, monster |
 | 妖怪刑事 | yokai detective | | | |
 | 魔剣像 | Makendo statue | | the transformation item (proposal) | |
+| 怪奇ゾーン | Spooky Zone | | | |
+| マプレス | Mapress | | round 4 mid-boss, a piston press; "Ma-" like the cast roll's names | |
 | 一本！ | Ippon! | | kendo full point | |
 | きあい | Spirit | | HUD gauge | |
 | げんき | Health | | HUD gauge | |

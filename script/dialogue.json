@@ -6,7 +6,7 @@
   "max": 192,
   "scene": "attract story (title idle)",
   "jp": "{color:0200}{speed:0800}　　剣野　舞（つるぎの　まい）{nl}{nl}　　　水準に満たない学力も{nl}はねのける程の剣道の腕を買われ、{nl}　　　　　名門私立高校、{nl}美我破波羅（うつくしがははら）{nl}　　　　　学園に入学。{wait:0600}{nl}{nl}　　　しかし喜びもつかの間、{nl}　そこには大きな誤算があった。{nl}　　　　　彼女の家は、{nl}　　とんでもね～山奥なのだ。{wait:0600}{nl}{nl}　こうして舞の片道５時間に及ぶ{nl}　「通学旅行」生活が始まった。{wait:0600}{nl}{nl}　　　　　　…が！{nl}彼女の剣道の腕に目をつけたのは{nl}　　美我破波羅学園だけでは{nl}　　　　なかったのだ…！！{wait:0F00}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}            Mai Tsurugino{nl}{nl}     Her grades were hopeless,{nl}    but her kendo was so good{nl}   that a famous private school,{nl}    Utsukushigahahara Academy,{nl}         let her in anyway.{wait:0600}{nl}{nl}   But her joy was short-lived.{nl}         She had overlooked{nl}   one big problem: her house is{nl}    waaay up in the mountains.{wait:0600}{nl}{nl}  So began Mai's \"school trips\":{nl}  a five-hour commute each way.{wait:0600}{nl}{nl}                ...But!{nl}    Utsukushigahahara Academy{nl}     wasn't the only one with{nl}  an eye on her kendo skills...!!{wait:0F00}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B34D",
@@ -15,7 +15,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0800}舞　「行ってきまぁーす！{wait:0300}{nl}父　「おうっ。熊に気をつけてな！{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: I'm off!{wait:0300}{nl}Dad: Yep. Mind the bears!{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B3A5",
@@ -24,7 +24,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0400}？？「剣野　舞、１６才か。う～む{nl}　　　彼女からは普通の人間と違う{nl}　　　何かを感じるぞ！{wait:0600}{nl}？？「……これは{nl}　　　使えるかもしれん……。{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0400}??: Mai Tsurugino, age 16.{nl}Hmm... I sense something{nl}no ordinary human has!{wait:0600}{nl}??: ...This one might just{nl}come in handy...{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B44D",
@@ -33,7 +33,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0400}{wait:0600}舞　「ムッ、殺気！！{wait:0600}{nl}　　　いや、妖気か！？{wait:0300}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0400}{wait:0600}Mai: Hm? Killing intent!!{wait:0600}{nl}No, wait... yokai intent!?{wait:0300}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B49B",
@@ -42,7 +42,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0800}？？「ハッハッハッハッ{wait:0600}{nl}{speed:0400}　　　さすがですね。{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}??: Ha ha ha ha!{wait:0600}{nl}{speed:0400}Just as I'd expect of you.{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B4E5",
@@ -51,7 +51,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0800}？？「あなたのご先祖様を{nl}　　　調べさせていただきましたが{nl}　　　かなりの剣豪のようですね。{wait:0900}{nl}{nl}{speed:0400}舞　「あなたは誰！？{wait:0900}{nl}{nl}{speed:0800}？？「私は妖怪刑事。{nl}　　　愛称はドロさんです……。{nl}　　　よく私の気配に気づきました{wait:0900}{nl}{nl}舞　「よ…妖怪が私に何の用なのよ{nl}{nl}ドロ「実はあなたに、{nl}　　　逃げ出した妖怪の逮捕を{nl}　　　手伝って頂きたいのですが。{nl}{nl}{speed:0400}舞　「なんで私がそんな事{nl}　　　せにゃならんワケ！{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}??: I took the liberty of{nl}looking into your ancestors.{nl}Master swordsmen, it seems.{wait:0900}{nl}{nl}{speed:0400}Mai: Who are you!?{wait:0900}{nl}{nl}{speed:0800}??: I am a yokai detective.{nl}You may call me Doro-san...{nl}Well done sensing me there.{wait:0900}{nl}{nl}Mai: Wh-what does a yokai{nl}want with me?{nl}{nl}Doro: Well, you see,{nl}I'd like your help arresting{nl}some yokai who escaped.{nl}{nl}{speed:0400}Mai: And why the heck{nl}do I gotta do that!?{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B69B",
@@ -60,7 +60,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0800}ドロ「…私には関係ない…{nl}　　　身勝手な人間達の考え方が{wait:0600}{nl}　　　今日の乱開発ブームを生み…{wait:0900}{nl}{nl}ドロ「ひいてはその土地に{nl}　　　封印されていた妖怪達を{nl}　　　目覚めさせて{nl}　　　しまったのですよ。{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Doro: \"Not my problem\"...{nl}That selfish human thinking{wait:0600}{nl}led to this reckless land boom...{wait:0900}{nl}{nl}Doro: ...which in turn{nl}has awakened the yokai{nl}who were sealed away{nl}in those lands.{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B77F",
@@ -69,7 +69,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0400}舞　「だったら{nl}　　　アンタが捕まえなさいョ！{nl}　　　刑事なんでしょ！{nl}{nl}{speed:0800}ドロ「数が多くて私だけでは{nl}　　　どうにもならないんですよ…{wait:0900}{nl}{nl}{speed:0400}舞　「だいたい妖怪と{nl}　　　戦った事なんてないっての！{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0400}Mai: Then go catch 'em{nl}yourself!{nl}You're a detective, right!?{nl}{nl}{speed:0800}Doro: There are too many{nl}for me to handle alone...{wait:0900}{nl}{nl}{speed:0400}Mai: Besides, I've never{nl}fought a yokai in my life!{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B869",
@@ -78,7 +78,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0800}ドロ「それならご心配なく。{nl}　　　この魔剣像があれば、{nl}　　　持主のパワーを無限に{nl}　　　ひき出すことができます。{wait:0900}{nl}{nl}ドロ「今こそ魔剣道となって{nl}　　　妖怪を退治するのです。{wait:0900}{nl}{nl}ドロ「いそがないと、{nl}　　　怪奇ゾーンと化したこの辺は{nl}　　　永久に通れなくなりますョ…{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Doro: Not to worry.{nl}This Makendo statue can{nl}draw out its owner's power{nl}without limit.{wait:0900}{nl}{nl}Doro: Now is the time! Become{nl}Makendo and slay those yokai!{wait:0900}{nl}{nl}Doro: Hurry, or this area,{nl}now a Spooky Zone, will be{nl}impassable forever...{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B995",
@@ -87,7 +87,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0400}舞　（じょ、冗談じゃないわ！💢{nl}　　　９時までに学校に{nl}　　　つかないと遅刻なのに、{nl}　　　これ以上時間が伸びたら…）{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0400}Mai: (G-give me a break!!{nl}I'm late if I'm not at school{nl}by 9:00! If the trip takes{nl}any longer than this...){wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "BA29",
@@ -96,7 +96,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0800}舞　「わかったわ！{nl}　　　妖怪退治でもなんでも{nl}　　　やってやろうじゃないの！{wait:0900}{nl}{nl}ドロ「ありがたや～～っ！{nl}　　　　（これで危ない仕事を{nl}　　　　　しなくてすんだ……。）{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: Fine, have it your way!{nl}Slaying yokai or whatever,{nl}I'll do it, just watch me!{wait:0900}{nl}{nl}Doro: Bless you, bless you!{nl}(That's one dangerous job{nl}I don't have to do...){wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "BAF1",
@@ -105,7 +105,7 @@
   "max": 192,
   "scene": "after round 1",
   "jp": "{color:0200}{speed:0800}{nl}ドロ「よくやりました。{wait:0600}でも、{nl}　　　本当の戦いはこれからです。{nl}　　　がんばってくださいョ。{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}{nl}Doro: Well fought.{wait:0600} But{nl}the real battle starts now.{nl}Do give it your best!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BB63",
@@ -114,7 +114,7 @@
   "max": 192,
   "scene": "after round 2",
   "jp": "{color:0200}{speed:0800}{nl}舞　「こんな所で手こずっては{nl}　　　いられないわ！{nl}　　　単位がかかってるんだから！{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}{nl}Mai: I can't be wasting time{nl}in a place like this!{nl}I've got credits on the line!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BBC9",
@@ -123,7 +123,7 @@
   "max": 192,
   "scene": "after round 3",
   "jp": "{color:0200}{speed:0800}{nl}ドロ「水の中も泳げたんですか？{nl}　　　知らなかった……。{wait:0600}{nl}舞　「やればできるもんネ！{nl}　　　けっこー燃えてきたわ！{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}{nl}Doro: You can swim, too?{nl}I had no idea...{wait:0600}{nl}Mai: I can if I try!{nl}I'm getting kinda fired up!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BC51",
@@ -132,7 +132,7 @@
   "max": 192,
   "scene": "after round 4",
   "jp": "{color:0200}{speed:0800}ドロ「これから先に出てくる妖怪は{nl}　　　私の調書にも{nl}　　　載ってないんですよ。{nl}舞　「ここまで来たら{nl}　　　後にはひけないわ！{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Doro: The yokai from here on{nl}aren't even listed{nl}in my case files.{nl}Mai: I've come this far.{nl}There's no turning back now!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BCE1",
@@ -141,7 +141,7 @@
   "max": 192,
   "scene": "after round 5",
   "jp": "{color:0200}{speed:0800}{nl}舞　「まだまだ朝めし前よ！{nl}　　　ついでに、ぜ～んぶ妖怪を{nl}　　　退治してみせるわ。{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}{nl}Mai: Still a piece of cake!{nl}And while I'm at it, I'll{nl}take out ALL the yokai!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BD47",
@@ -150,7 +150,7 @@
   "max": 192,
   "scene": "after round 6",
   "jp": "{color:0200}{speed:0800}{nl}ドロ「まだご無事でしたか！？{nl}　　　じゃ、これからも{nl}　　　がんばってくださいネ{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}{nl}Doro: You're still in one piece!?{nl}Well then, do keep up{nl}the good work!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BDA9",
@@ -159,7 +159,7 @@
   "max": 192,
   "scene": "ending, clock < 8:45",
   "jp": "{color:0200}{speed:0800}ドロ「よくやったぞ魔剣道！{nl}　　　これで君も立派な妖怪刑事だ{wait:0600}{nl}舞　「なるか！そんなモン！{wait:0F00}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Doro: Well done, Makendo! Now{nl}you're a fine yokai detective!{wait:0600}{nl}Mai: Like heck I am!{wait:0F00}{end}"
  },
  {
   "id": "BE13",
@@ -168,7 +168,7 @@
   "max": 192,
   "scene": "ending 8:45-9:00, clock odd",
   "jp": "{color:0200}{speed:0800}舞　「あ～ん、{nl}　　　間にあったハズなのにィ！{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: Nooo!{nl}I should've made it in time!{wait:0F00}{nl}{end}"
  },
  {
   "id": "BE51",
@@ -177,7 +177,7 @@
   "max": 192,
   "scene": "ending 8:45-9:00, clock even",
   "jp": "{color:0200}{speed:0800}舞　「こっ……これって{nl}　　　一応セーフよね……！？{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: Th-this...{nl}This counts as safe, right...!?{wait:0F00}{nl}{end}"
  },
  {
   "id": "BE95",
@@ -186,7 +186,7 @@
   "max": 192,
   "scene": "bad ending, clock & 3 = 0",
   "jp": "{color:0200}{speed:0800}舞「…超遅刻的完全留年決定也！？{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: ...Ultra-tardy! Total{nl}year-repeat hereby decreed!?{wait:0F00}{nl}{end}"
  },
  {
   "id": "BEC5",
@@ -195,7 +195,7 @@
   "max": 192,
   "scene": "bad ending, clock & 3 = 1",
   "jp": "{color:0200}{speed:0800}舞　「こっ……ここまで来て{nl}　　　そんな！？{wait:0900}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: I c-came all this way...{nl}for THIS!?{wait:0900}{nl}{end}"
  },
  {
   "id": "BF01",
@@ -204,7 +204,7 @@
   "max": 192,
   "scene": "bad ending, clock & 3 = 2",
   "jp": "{color:0200}{speed:0800}舞　「すっ……全てが{nl}　　　灰になってゆく……。{wait:0900}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: It's all... It's all{nl}turning to ash...{wait:0900}{nl}{end}"
  },
  {
   "id": "BF41",
@@ -213,7 +213,7 @@
   "max": 192,
   "scene": "bad ending, clock & 3 = 3",
   "jp": "{color:0200}{speed:0800}舞　「変な妖怪刑事のおかげで{nl}　　　今までの努力が水の泡と{nl}　　　きえて行くんだわ。{wait:0900}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Mai: Thanks to that weird{nl}yokai detective, all my hard{nl}work is going down the drain.{wait:0900}{end}"
  },
  {
   "id": "BFA3",
@@ -222,7 +222,7 @@
   "max": 192,
   "scene": "after round 7 on levels above the first, clock <= 9:00",
   "jp": "{color:0200}{speed:0800}{nl}ドロ「この次は……{wait:0F00}　あなたに{nl}　　　頼むかもしれませんよ。{nl}　　　ハッハッハッハッ……。{wait:0F00}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}{nl}Doro: Next time...{wait:0F00} it may be{nl}you I come to for help.{nl}Ha ha ha ha...{wait:0F00}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "C019",
@@ -231,6 +231,6 @@
   "max": 192,
   "scene": "unused (trial-version sign-off)",
   "jp": "{color:0200}{speed:0800}ドロ「今回はここまでです…{wait:0F00}{nl}舞　「つづきは９ームを買っての{nl}　　　おたのしみ！{wait:0C00}{nl}　　　じゃあね～！{wait:0F00}{nl}{end}",
-  "en": ""
+  "en": "{color:0200}{speed:0800}Doro: That's all for now...{wait:0F00}{nl}Mai: Buy the game{nl}to see the rest!{wait:0C00}{nl}Bye-bye!{wait:0F00}{nl}{end}"
  }
 ]

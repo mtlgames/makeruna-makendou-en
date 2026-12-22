@@ -2,18 +2,15 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started (phases 0 to 5 passed). Last build: boots, Japanese text on the English engine (2026-12-23).
-- **Done:** recon (`docs/re/`), debug tool (`tools/debug/warp.lua`, 103 scenes), identity build (`tools/romparts.py`), text in `script/dialogue.json` (26) and `script/speeches.json` (19).
-- **Phase 5, English engine** (`asm/text.asm`, notes in `docs/re/text.md` "English engine"): dialogue in a proportional font, 192 px a line (about 28 letters), any number of lines (the box scrolls). Speech bubbles are 20 characters wide, 7 lines (`bubble7`) or 6 (`bubble6`), one page. Measured boxes: `docs/boxes.tsv`; gate: `tools/widthgate.py`. Fonts: `docs/fonts.md`.
-- **Marker build** (`tools/marker.py`): all 103 scenes reached with every line at full width; every box showed its ids, all printable ASCII but `{}[]` draws in both fonts.
-- **Next, phase 6:** translate both files (`tools/batches.py split`, `check`, `merge`), then redraw the 17 graphics rows of `docs/re/graphics.tsv`. What the build and `batches.py check` need:
-  - Speeches: all 19 in one go. Their letters take the kana's tiles, so the build refuses a mix of languages. No empty lines (`{nl}{nl}` ends a speech).
-  - Dialogue: keep every code and the run of `{nl}` at the end (it scrolls the box empty). Lines break only at `{nl}`; `batches.py fit "text" --id ID` measures one.
-  - Room: the marker's full-width lines fit, so English with as many lines as the Japanese does too; past that the build stops with "past the spare room".
-  - The two unused strings (`C019`, `CC93`) have no pointer; translate them so no Japanese is left in the ROM.
-- **Not taken apart yet:** the layout tables behind the graphics (round-title rows `$00:C135` and tile offsets `$01:81D6`, logo map `$07:E1CD`) and the ASCII menus and rolls (already English, not in `script/`). Add them to `romparts.py` when a redraw or a spelling fix needs them.
-- **After phase 6:** `tools/check.py` runs `batches.py check`, which accepts untranslated strings; change it to `lint` once all are translated.
-- **After code moves (phase 7):** `warp.lua` hooks code addresses (`$1E:DEEB` = `DrawLetter` among them); if one moves, its scene fails in the States run. The viewers read each string's address from the ROM's pointers and skip the two unused strings.
+- **Phase:** 7. Insert, fit, check: not started (phases 0 to 6 passed). Last build: all English, text and graphics; every scene of `tools/debug/scenes.tsv` reached from a cold boot (2026-12-23).
+- **Done:** recon (`docs/re/`), debug tool (`tools/debug/warp.lua`, 103 scenes), identity build (`tools/romparts.py`), English text engine (`asm/text.asm`, notes in `docs/re/text.md`), marker build and width gate.
+- **Phase 6, translation:** all 45 strings (26 dialogue, 19 speeches) in English, read by an independent reviewer in 2 to 3 rounds until `ok`; its notes are ticked in `docs/polish.md`. Brief: `docs/reviewer-brief.md`. After a text edit: `batches.py chapters`, `qa_gate.py init`, review the changed chapter again.
+- **Phase 6, graphics:** all 17 rows redrawn (table "English redraws" in `docs/re/graphics.md`): drawn by `tools/draw_gfx.py` into `gfx/*.txt`, put in by the build (`tools/gfx.py`), already seen in the game. Round titles got 28 columns (hooks in `asm/text.asm`).
+- **Next, phase 7:**
+  - `tools/check.py` runs the tests and `batches.py lint`; what is missing for the done-when is a `romdiff.py` step over the allowed ranges (`tests/test_english.py` `test_only_text_font_and_hooks_change` already does this on the marker build: run it on the real build too).
+  - D13: correct three headings of the staff roll (ASCII at `$00:AE4A`-`$B134`, `FE` = new line). Each gets one letter longer, so the text moves; its readers must be found first.
+- **For phase 8:** scenes with redraws: `title`, `timetable1` (logo dimmed), `card1`-`card7`, `ippon1`, `bus`, `sign_*`, `boss7_beaten` (BOSS). Shots after a run: `work/states/*.png`, string pages in `work/states/_run/viewer` and `speeches`. The viewers skip the two unused strings, so shots named `C019` and `CC93` there are old.
+- **After code moves:** `warp.lua` hooks code addresses (`$1E:DEEB` = `DrawLetter` among them); if one moves, its scene fails in the States run. Bank `$1E` has about 320 bytes left after the round titles.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the Mesen window (unattended run; scripted input works). Key map in `tools/emu-config/`: arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
-- **Waiting on the user:** D9 in `docs/decisions.md`, can be changed any time before release: names and title follow the Japanese game (Mai, Doro, "Makeruna! Makendo"), not the rewritten US version *Kendo Rage* (Jo, Bob).
+- **Waiting on the user** (`docs/decisions.md`, all can change before release): D9, names and title follow the Japanese game (Mai, Doro, "Makeruna! Makendo"), not the rewritten US version *Kendo Rage* (Jo, Bob); D11, the round titles are English puns.

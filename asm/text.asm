@@ -17,6 +17,29 @@ org $1EB70A
 org $1EB735
 	lda #$0004			; frames a character, was 6: English has about twice as many
 
+; ---- round titles: 28 columns from column 2 instead of 20 from column 6, all in the same layout (tiles from Cards)
+org $1E9EDB
+	ldx #$0384			; clearing the title, was $038C
+	ldy #$000E			; 28 columns / 2, was $0A
+org $1E9F02
+	ldy #$01BF			; words copied to $7E:7000, was $013F
+	lda.l Cards,x		; was $06F000,x
+org $1E9F1D
+	ldy #$0380			; bytes sent to VRAM, was $0280
+org $1E9F34
+	ldx #$0384			; was $038C
+org $1E9F40
+	ldx #$03C4			; was $03CC
+org $0181D6
+	dw 0*$380, 1*$380, 2*$380, 3*$380, 4*$380, 5*$380, 6*$380
+org $00C135
+	dw CardRows, CardRows, CardRows, CardRows, CardRows, CardRows, CardRows
+CardRows:
+	db $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $8A, $8B, $8C, $8D
+	db $8E, $8F, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $9A, $9B, $FF
+	db $9C, $9D, $9E, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $A6, $A7, $A8, $A9
+	db $AA, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $FF
+
 org $1EDEEB
 ; X = letter * 16, Y = offset of its upper tile in the box buffer, $0D98 = pixels to shift right
 ; $34 -> buffer, $2C -> the tile to the right
@@ -169,4 +192,6 @@ LatinWidth:
 	incbin "../build/latin_width.bin"
 LatinFont:
 	incbin "../build/latin_font.bin"
+Cards:					; tools/gfx.py cards(): 7 titles of 28 x 2 tiles
+	incbin "../build/cards.bin"
 assert pc() <= $1EFFFF

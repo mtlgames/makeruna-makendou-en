@@ -10,7 +10,7 @@
 
 ## Rows: Japanese drawn as graphics
 
-`graphics.tsv` has the exact tile ranges. All are uncompressed, so each is edited in place.
+`graphics.tsv` has the exact tile ranges. All are uncompressed, so each is edited in place (but the round titles: "English redraws" below).
 
 | Row | Shows | Meaning | Where |
 |---|---|---|---|
@@ -36,7 +36,31 @@ Round titles (`tools/roundtitles.py` draws them; tiles `$06:F000` + word at `$01
 6. ああ美しき愛と根性と青春
 7. 最終決戦！　校門が見えた!!
 
-Rounds 1 and 4 share one layout row (`$00:C163`): new layouts need their own copy.
+Rounds 1 and 4 share one layout row (`$00:C163`).
+
+## English redraws (phase 6)
+
+`tools/draw_gfx.py` draws every row into `gfx/<row>.txt` (one hex digit a pixel); `tools/gfx.py` says which tile sits where and `build.py` puts them in. Test: `tests/test_gfx.py`.
+
+| Row | English | Note |
+|---|---|---|
+| logo | MAKERUNA! MAKENDO | the original's sword, burning orb and eyes kept; new tilemap in place, at most 256 different tiles (251 used); palette by cell: `gfx.logo_palette` |
+| round1 | Might Makes Makendo! | 勝てば官軍 is "might makes right" |
+| round2 | Hardcore Enka! Do I Sea Japan!? | keeps the 日本かい / 日本海 pun |
+| round3 | Mai-day! Mai-day on the Seabed! | the pun on 舞 |
+| round4 | Super-Alloy Ding-Dong Hall! | キンコン = school chimes |
+| round5 | I've Been Warring on the Railroad. | 線路は続くよ is the Japanese words to "I've Been Working on the Railroad" |
+| round6 | Ah, Beautiful Love, Guts and Youth | |
+| round7 | Final Battle! The School Gate, at Last!! | |
+| ippon | Ippon! | |
+| hud_ki, hud_hp, hud_boss | SPIRIT, HEALTH, BOSS | |
+| bus | HERORIN | made-up brand |
+| ikidomari | NO WAY OUT | "DEAD" is too wide for the sign |
+| station | YAMAOKU, mountains, Town | 山奥 has 16 pixels: a drawing of mountains |
+| pillar | UTSUKUSHI GAHAHARA | reads downwards, two lines |
+| soba | SOBA UDON | |
+
+Round titles are 28 x 2 tiles now (were 20): tiles from `Cards` in bank `$1E`, sent through `$7E:7000`-`$7E:737F` to BG3 tiles `$80`-`$B7`; the game reloads that page after the title (`$00:882D`). The part of the buffer the original never used (`$7E:7280` on) is written by nothing else - verified by a write hook on the original ROM in 5 scenes (boss4, boss7, after2, rematch3, end_good). All 7 share one layout (`CardRows`, `$00:C143`). Their old tiles are blanked.
 
 ## Looked at, nothing to redraw
 

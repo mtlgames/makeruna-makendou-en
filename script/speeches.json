@@ -6,7 +6,7 @@
   "max": 20,
   "scene": "round 4, mid-boss at 5DF,C0",
   "jp": "きさまは　ニンゲン{nl}だな・・{nl}ここから　さきに{nl}すすむと　いうのなら{nl}この　マプレスを{nl}たおしてから　ゆけ！{end}",
-  "en": ""
+  "en": "You're a human,{nl}aren't you...{nl}To go any further,{nl}you'll have to beat{nl}me, Mapress, first!{end}"
  },
  {
   "id": "C9C1",
@@ -15,7 +15,7 @@
   "max": 20,
   "scene": "round 1, boss",
   "jp": "ぶさいく　すぎる{nl}あなたが　しねば{nl}この　わたしが{nl}オリジナルとして{nl}みとめて　もらえるわ{nl}だから　しょうぶ{nl}してね。{end}",
-  "en": ""
+  "en": "You're way too ugly!{nl}Once you're dead,{nl}everyone will accept{nl}ME as the original.{nl}So fight me, okay?{end}"
  },
  {
   "id": "CA06",
@@ -24,7 +24,7 @@
   "max": 20,
   "scene": "round 2, boss",
   "jp": "あなたの　ような{nl}チャラチャラした{nl}コに　いてつく　にほ{nl}んかいは　にあわない{nl}この　こぶしで{nl}エンカの　こころを{nl}おしえて　あげるわ{end}",
-  "en": ""
+  "en": "A flashy girl like{nl}you doesn't suit the{nl}icy Sea of Japan!{nl}These fists of mine{nl}will beat the soul{nl}of enka into you!{end}"
  },
  {
   "id": "CA4E",
@@ -33,7 +33,7 @@
   "max": 20,
   "scene": "round 2, Mai at the start",
   "jp": "いままで　ゆきなん{nl}か　ふってなかったの{nl}に・・{nl}この　くらいエンカも{nl}ようかいの{nl}しわざ　かしら・・{end}",
-  "en": ""
+  "en": "It wasn't snowing{nl}until just now...{nl}Is this gloomy enka{nl}music some yokai's{nl}doing, too...?{end}"
  },
  {
   "id": "CA85",
@@ -42,7 +42,7 @@
   "max": 20,
   "scene": "round 3, boss",
   "jp": "なぜ　ニンゲンの{nl}くせに　みずの{nl}なかで　いきが{nl}つづくギョ{nl}でも　キンギョの{nl}このオレには　かてん{nl}ギョギョギョ！{end}",
-  "en": ""
+  "en": "How can a human hold{nl}her breath so long{nl}underwater, glub?{nl}But you can't beat a{nl}goldfish like me!{nl}Glub glub glub!{end}"
  },
  {
   "id": "CACD",
@@ -51,7 +51,7 @@
   "max": 20,
   "scene": "round 3, Mai at the start",
   "jp": "この　みずの{nl}なかを　ぬけて{nl}ゆけばちかみち{nl}なんだけど・・{nl}ええい　かんがえて{nl}いる　ヒマは　ないわ{end}",
-  "en": ""
+  "en": "Swimming through{nl}here would be a{nl}shortcut, but...{nl}Oh, whatever!{nl}No time to think!{end}"
  },
  {
   "id": "CB07",
@@ -60,7 +60,7 @@
   "max": 20,
   "scene": "round 4, boss",
   "jp": "ニンゲンたちに{nl}そまつに　された{nl}キカイのうらみ{nl}このオレサマが{nl}ハラサデ{nl}おくものか・・！{end}",
-  "en": ""
+  "en": "You humans treated{nl}us machines like{nl}junk! I'll never{nl}rest until we've had{nl}our revenge...!{end}"
  },
  {
   "id": "CB3A",
@@ -69,7 +69,7 @@
   "max": 20,
   "scene": "round 5, boss",
   "jp": "ホオッホッホッ{nl}ああ　まぶしいのオ{nl}ワシは　たいようは{nl}にがてや　さかい{nl}あたりをクロうさせて{nl}もらいまっせえ{end}",
-  "en": ""
+  "en": "Hoo hoo hoo!{nl}Ooh, it's so bright!{nl}Can't stand the sun,{nl}me. Reckon owl just{nl}turn things nice 'n'{nl}black round here!{end}"
  },
  {
   "id": "CB75",
@@ -78,7 +78,7 @@
   "max": 20,
   "scene": "round 6, boss",
   "jp": "あなた　けんどうを{nl}おやりに　なるのね{nl}でも　テニスで{nl}このわたしに　いど{nl}もう　なんて　ひゃく{nl}まんねんは　はやくっ{nl}てよ！{end}",
-  "en": ""
+  "en": "So, you practice{nl}kendo, do you?{nl}But challenge me at{nl}tennis? Come back in{nl}a million years,{nl}my dear!{end}"
  },
  {
   "id": "CBBA",
@@ -87,7 +87,7 @@
   "max": 20,
   "scene": "round 7, last boss",
   "jp": "にんげんごとき{nl}が、ここまでやる{nl}とは・・{nl}きさまとは　せいせい{nl}どうどうと{nl}たたかいたくなった{nl}こい　まけんどう！{end}",
-  "en": ""
+  "en": "For a mere human to{nl}come this far...{nl}Now I want to fight{nl}you fair and square.{nl}Come, Makendo!{end}"
  },
  {
   "id": "CBFD",
@@ -96,7 +96,7 @@
   "max": 20,
   "scene": "round 7, last boss beaten once",
   "jp": "なにイイイイ・・・・{nl}このわたしが{nl}まけるなんて・・・・{nl}・・・・・・・・・・{nl}・・・・・・・・・・{nl}・・・・・・・・・・{nl}なあんちゃって！{end}",
-  "en": ""
+  "en": "Whaaaaat...!?{nl}How could I, of all{nl}yokai, have lost...{nl}....................{nl}....................{nl}....................{nl}Just kidding!{end}"
  },
  {
   "id": "CC46",
@@ -105,7 +105,7 @@
   "max": 20,
   "scene": "round 7, last boss's second form",
   "jp": "じつは　わたしは{nl}いのちを　ふたつもっ{nl}ているのだ　どう{nl}だ　いがいな　て{nl}んかい　だろう・・{nl}もういちどせいせい{nl}どうどうと　こい{end}",
-  "en": ""
+  "en": "The truth is, I have{nl}two lives! I'll bet{nl}you didn't see that{nl}twist coming...{nl}Now, once more,{nl}fair and square!{end}"
  },
  {
   "id": "CC93",
@@ -114,7 +114,7 @@
   "max": 20,
   "scene": "no code points to it (unused)",
   "jp": "うおおおお・・　これ{nl}で　かった　つもり{nl}か　にんげんが{nl}みがってなことを{nl}つづけるかぎり{nl}かならずおれたちは{nl}ふっかつするぞ・・{end}",
-  "en": ""
+  "en": "Graaaah... You think{nl}you've won?{nl}As long as humans{nl}stay selfish, we{nl}will always rise{nl}again...{end}"
  },
  {
   "id": "CCDE",
@@ -123,7 +123,7 @@
   "max": 20,
   "scene": "round 7, rematch 1",
   "jp": "ざんねんだったわ{nl}ね　あなたたちと{nl}ちがって　わたしら{nl}ようかいは　そう{nl}かんたんには{nl}しなないのよ{end}",
-  "en": ""
+  "en": "Too bad for you!{nl}Unlike you humans,{nl}we yokai don't die{nl}that easily!{end}"
  },
  {
   "id": "CD15",
@@ -132,7 +132,7 @@
   "max": 20,
   "scene": "round 7, rematch 2",
   "jp": "にんげんたちを{nl}おいだし　ようかい{nl}てんごくを　つくる{nl}ためなら・・{nl}わたしは　どんな{nl}くろうにも　たえて{nl}みせるわ！{end}",
-  "en": ""
+  "en": "To drive out the{nl}humans and build a{nl}yokai paradise...{nl}I will endure any{nl}hardship there is!{end}"
  },
  {
   "id": "CD56",
@@ -141,7 +141,7 @@
   "max": 20,
   "scene": "round 7, rematch 3",
   "jp": "こんどこそ　おまえ{nl}を　たおして　この{nl}まちを　みずびた{nl}しに　するギョ{nl}みずをえたサカナの{nl}こわさを　おもいしれ{nl}ギョギョギョ！{end}",
-  "en": ""
+  "en": "This time I'll beat{nl}you and flood this{nl}whole town, glub!{nl}Behold the terror of{nl}a fish in his{nl}element!{nl}Glub glub glub!{end}"
  },
  {
   "id": "CDA1",
@@ -150,7 +150,7 @@
   "max": 20,
   "scene": "round 7, rematch 4",
   "jp": "おまえの　わざは{nl}すべて　インプッ{nl}トした・・　これで{nl}おまえの　かてる{nl}かくりつは{nl}なくなった・・！{end}",
-  "en": ""
+  "en": "All of your moves{nl}have been input...{nl}Your probability of{nl}winning is now...{nl}zero...!{end}"
  },
  {
   "id": "CDDA",
@@ -159,7 +159,7 @@
   "max": 20,
   "scene": "round 7, rematch 5",
   "jp": "ホウホウ　これいじ{nl}ょう　あかるなったら{nl}まいるなあ・・　そや{nl}さかい　ボチボチ{nl}ほんきを　ださせて{nl}もらいまっせえ{end}",
-  "en": ""
+  "en": "Hoo hoo! Any more of{nl}this light'll do me{nl}in... So I reckon{nl}it's about time I{nl}got serious!{end}"
  },
  {
   "id": "CE1A",
@@ -168,6 +168,6 @@
   "max": 20,
   "scene": "round 7, rematch 6",
   "jp": "しゅくめいのライバ{nl}ルに　であえて　わ{nl}たくしの　ちは　あつ{nl}く　もえて　おります{nl}わ・・　でも　かつ{nl}のは　わたくしに　き{nl}まって　おりますわ！{end}",
-  "en": ""
+  "en": "To have met my fated{nl}rival... How hotly{nl}my blood burns!{nl}But of course, the{nl}winner shall be me,{nl}my dear!{end}"
  }
 ]

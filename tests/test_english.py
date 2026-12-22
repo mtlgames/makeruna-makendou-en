@@ -15,7 +15,10 @@ from marker import TORTURE, build, markers  # noqa: E402
 from romparts import BLOCKS, KANA_TILES, LETTERS, SPARE, owned, repack, rows, sites, table, unpack  # noqa: E402
 
 ROM = (ROOT / "rom" / "Makeruna! Makendou (Japan).sfc").read_bytes()
-HOOKS = {0xF106D: "AD9C0D", 0xF367B: "A9E630", 0xF36C0: "A90000", 0xF370A: "2027B7", 0xF3735: "A90600"}  # file offset: original
+HOOKS = {0xF106D: "AD9C0D", 0xF367B: "A9E630", 0xF36C0: "A90000", 0xF370A: "2027B7", 0xF3735: "A90600",
+         0xF1EDB: "A28C03", 0xF1EDE: "A00A00", 0xF1F02: "A03F01", 0xF1F05: "BF00F0", 0xF1F06: "00F006", 0xF1F1D: "A08002",
+         0xF1F34: "A28C03", 0xF1F40: "A2CC03"}  # file offset: original
+TITLES = [(0x81D6, 0x81E4), (0x4135, 0x417D)]  # tile offsets; layout pointers and the one layout
 CODE = (0xF5EEB, 0xF8000)  # free space of asm/text.asm
 
 
@@ -40,7 +43,7 @@ def test_only_text_font_and_hooks_change(built):
         assert ROM[at:at + 3] == bytes.fromhex(old) != built[at:at + 3]
     for lo, hi in (SPARE, CODE):
         assert set(ROM[lo:hi]) == {0xFF}
-    allowed = [*owned(), SPARE, CODE, (KANA_TILES, KANA_TILES + 95 * 16), *((at, at + 3) for at in HOOKS)]
+    allowed = [*owned(), *TITLES, SPARE, CODE, (KANA_TILES, KANA_TILES + 95 * 16), *((at, at + 3) for at in HOOKS)]
     free = bytearray(len(ROM))
     for lo, hi in allowed:
         free[lo:hi] = b"\1" * (hi - lo)

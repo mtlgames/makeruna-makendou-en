@@ -78,7 +78,7 @@ New code, widths and glyphs: `$1E:DEEB` on, 1.9 KB. No game code jumps between t
 | Range | Bytes | State |
 |---|---|---|
 | `$00:E4C0`-`$00:FFBF` (file `0064C0`) | 6,912 | verified, holds text. The FFs at `$E4B8`-`$E4BA` are not free: they end the wave table `$1E:D7A7` copies in rounds 3 and 7, the cast and staff rolls |
-| `$1E:DEEB`-`$1E:FFFF` (file `0F5EEB`) | 8,469 | verified, holds `asm/text.asm` |
+| `$1E:DEEB`-`$1E:FFFF` (file `0F5EEB`) | 8,469 | verified, holds `asm/text.asm` with the round-title tiles; about 320 bytes left |
 | `$17:C800`-`$17:FFFF` (file `0BC800`) | 14,336 | FF, candidate |
 | `$06:90D4`-`$06:9FFF` (file `0310D4`) | 3,884 | FF, candidate |
 

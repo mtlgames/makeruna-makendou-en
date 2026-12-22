@@ -4,7 +4,7 @@ ippon	一本！	041C00-041CA0 041D00-041DA0 041E00-041EA0 041F00-041FA0	2	BG3 ti
 hud_ki	きあい	040F00-040F40	2	BG3 tiles F0-F3
 hud_hp	げんき	040F40-040F80	2	BG3 tiles F4-F7
 hud_boss	ボス	0406D0-040700	2	BG3 tiles 6D-6F; boss health bar, $1E:B773
-bus	ヘロリン	091140-091860	4	sprite tiles; the ad is part of this range
+bus	ヘロリン	090FC0-091000 091180-091240	4	sprite tiles, 4x2: 090FC0 090FE0 091200 091220 above 091180-091200
 ikidomari	いきどまり	0B4CA0-0B4E20	4	round 3 tileset, palette 3
 station	やまおく / 山奥 / まち	0C66C0-0C69A0 0C69E0-0C6AA0	4	round 5 tileset, palette 5; some tiles used twice
 pillar	うつくしがははら	0CDC80-0CDDC0 0CDDE0-0CDE20	4	round 6 tileset, palette 4
