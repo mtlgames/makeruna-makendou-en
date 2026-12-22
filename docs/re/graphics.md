@@ -19,7 +19,7 @@
 | ippon | 一本！ | judge's call, "Ippon!" (full point) | after every boss |
 | hud_ki | きあい | fighting spirit (attack charge) | HUD |
 | hud_hp | げんき | health | HUD |
-| hud_boss | ボス | "Boss" label | no code drawing it found (guess: unused); redraw anyway, it is 3 tiles |
+| hud_boss | ボス | "Boss" label | boss health bar, drawn by `$1E:B773` once a boss fight starts (tile string `$00:C972`; scene `boss7_beaten`) |
 | bus | ヘロリン + small print | ad on the bus (made-up brand) | after rounds that end at a bus stop |
 | ikidomari | いきどまり | "Dead End" | round 3, underwater sign |
 | station | やまおく / 山奥 / まち | station Yamaoku ("deep in the mountains"), next stop Machi ("town") | round 5 platform |
@@ -42,8 +42,8 @@ Rounds 1 and 4 share one layout row (`$00:C163`): new layouts need their own cop
 
 - Illegible squiggles, not real text: bus-stop signs (rounds 1-4), utility-pole ads and plates, posters, ticket machines and route boards (6, 7), school gate plate (7), window plate on the bus.
 - Already Latin: menus, HUD numbers, TIME, IN (round 4), DP-5963 (round 6), DATAM POLYSTAR, all endings.
-- Kana cells of the BG3 page (tiles 70-DF): no string or code using them found; left alone.
+- Kana cells of the BG3 page (tiles 70-DF): the font of the boss speeches (`text.md`), so text, not graphics.
 
 ## How it was surveyed
 
-Static sweep of every graphics bank (`tiles.py sweep`, all 32 banks) read by the main thread and, for the 13 sprite banks, by a separate reviewer; block sheets of all 7 rounds; cold-boot shots of title, attract story, opening start, config, all three ending pictures, round clear, time table, game over, half of the cast roll (`tools/debug/survey_jobs.sh`). Not seen in motion yet: boss fights, the rest of the opening, the end of the cast roll, the staff roll (their tiles are covered by the sweep).
+Static sweep of every graphics bank (`tiles.py sweep`, all 32 banks) read by the main thread and, for the 13 sprite banks, by a separate reviewer; block sheets of all 7 rounds; cold-boot shots of title, attract story, opening start, config, all three ending pictures, round clear, time table, game over, half of the cast roll (`tools/debug/survey_jobs.sh`). Boss fights, the whole opening, the cast roll and the staff roll were seen in phase 2 (`tools/debug/warp.lua`).

@@ -6,4 +6,8 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md: when font codes run in order of first use in the script, that order settles look-alike glyphs (人/入, リ/り): place each unsure cell between its neighbours' first uses.
 - platform-snes.md: a game with 8x8-tile map blocks shows all its sign graphics at once if you render the block sheet from one WRAM + VRAM dump per stage (here `tools/stagemap.py`), with no stage playthrough.
 - emulator-qa.md: `emu.py` waits silently when all 8 machine-wide emulator slots are taken by other sessions; a `timeout` around it then kills a run that never started. Check the log for "waiting for a free emulator slot".
+- pipeline.md: recon called 26 dialogue strings "all the text" while bosses speak in bubbles through a second printer in the 8x8 HUD font. A kana font with "no user found" is a text system not found yet: list every caller of every print routine with the string it loads (here `tools/bosstext.py --calls`), and see every boss before closing recon.
+- platform-snes.md: a cooperative scheduler (or `PEA`+`RTS`) that starts code with RTL/RTS runs from address + 1; an exec hook on the address in the source never fires.
+- platform-snes.md: enemies listed by map position often wake only at a screen edge, so a warp that starts on top of a boss gets an empty room: start one screen away and hold the direction.
+- emulator-qa.md: `emu.setState({["cpu.y"]=..})` in the `done` callback of `L.load_state` works, so one saved state at a print routine's entry pages every string through the real box.
 - setup.md: `setup_repo.py`'s `tools/skill.py` only prints the path; `status.json` checks run in cmd.exe (no `$(...)`), so add the "run a skill script" branch by hand.

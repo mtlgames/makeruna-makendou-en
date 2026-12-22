@@ -1,6 +1,18 @@
 # Text
 
-## Dialogue (26 strings, all the Japanese text there is) - verified
+Two Japanese text systems: 26 dialogue strings (big font, black box) and 19 boss speeches (8x8 kana, speech bubble; missed in phase 1, found in phase 2).
+
+## Boss speeches (19 strings, 1,250 bytes) - verified
+
+- **Where:** file `004986`-`004E67` = `$00:C986`-`$00:CE67`, back to back. List with scene and pointers: `speeches.tsv`; codes: `tools/bosstext.py`; test: `tests/test_speeches.py`.
+- **Codes:** one byte = tile of the BG3 page (`$2000` VRAM words, 2bpp, file `040000`): `70`-`9F` katakana, `A0`-`CF` hiragana, `D0`-`DF` small kana, ゛ ゜ as their own cell after the kana, punctuation; `30`-`5A` are the game's ASCII capitals and digits, so English capitals already print. `FF` next line, a second `FF` ends the string. Attribute `$3000` is added to each tile.
+- **Printer** `$1E:B709`: Y = string (bank `$00`), X = offset in the tilemap copy `$7F:4000`; 6 frames a character, `$14` a line, 1 while A, B or Start is held (`$1E:B750`).
+- **Bubble** `$1E:B67B` (`$2C` = columns - 1, `$2E` = rows - 1, X = offset), cleared by `$1E:B6BF`: 10 columns inside. Speeches run to 7 lines of 10 characters; the two of Mai and the round 4 mid-boss have 6-line bubbles.
+- **Pointers:** 18 `LDY #` immediates before each `JSL $1E:B709`. `CC93` has none and is unused.
+- **Sizes:** 10 x 7 characters is tight for English: phase 5 decides between a bigger bubble, several pages or a narrow font.
+- `python -X utf8 tools/bosstext.py --calls` lists all 134 printer calls; every other string they load is ASCII or HUD tiles.
+
+## Dialogue (26 strings) - verified
 
 - **Where:** file `003151`-`004092` = `$00:B151`-`$00:C092`, 26 strings back to back, no gaps. List with box, scene and pointers: `strings.tsv`. Table: `tbl/jp.tbl`. Test: `tests/test_recon.py` (coverage, byte-exact roundtrip, pointer sites).
 - **Codes:** 16-bit little-endian. High byte not `FF`: font cell number (`0000`-`00FF`), numbered in order of first use in the script. High byte `FF`: control code.
@@ -38,7 +50,7 @@ Room is computed from the setup values; measure it in-game in phase 5.
 `$1E:8000` queues X = string, Y = VRAM word address, `$009C` = attribute; `$FF` ends, `@` prints as a blank. `$1E:8A41`-style calls draw the tall font.
 
 - Menus, HUD, GAME OVER, TIME UP, ROUND n: `$00:C093`-`C33B`. Staff roll: `$00:AE4A`-`B134` (`FE` newline). Cast roll with romanised enemy names: `$00:C46E`-`C620`. TRY NORMAL MODE: `$00:C45E`.
-- Leftover Affect PPU test menu: `$00:A886`-`AB50`, not reached in normal play (guess: no caller found).
+- PAD TEST screen (`$1E:8275`, from CONFIGURATION): strings at `$00:A9C5`-`AB50`, verified on screen (scene `cfg_pad`). The rest of the leftover Affect test menu (`$00:A886`-`A9C4`) has no caller found (guess).
 - Original spellings worth a decision in phase 6: `EXECUTIVE PRODUCE`, `ASSISTANT PRODUCE`, `SOUND COMPOSE`, `MONITER`.
 
 ## Free space - candidates only, fill with a trap byte before use
