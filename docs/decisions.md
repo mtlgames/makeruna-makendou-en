@@ -14,3 +14,4 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D6 | 2026-12-22 | Specs and plans | need approval, pre-approved | Pre-approved; keep going through checkpoints. Owner's harness answer. |
 | D7 | 2026-12-22 | Existing saves / savestates | user's saves, none | None provided; build the debug tool as usual. Owner's harness answer. |
 | D8 | 2026-12-22 | Review agent | this agent, other | claude:claude-opus-5-6:high (harness setting, wins over any other entry), run through `scripts/review_agent.py`. |
+| D9 | 2026-12-23 | Names and title: Japanese cast or *Kendo Rage* (US) | Mai/Doro and "Makeruna! Makendo"; Jo/Bob and "Kendo Rage" | Agent default, owner may overrule: Japanese cast and title. The US version replaced the story, so its names contradict the script being translated (D2 would otherwise pick them). The logo is redrawn in English letters as "Makeruna! Makendo". |

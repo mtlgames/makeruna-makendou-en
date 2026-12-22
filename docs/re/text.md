@@ -1,0 +1,53 @@
+# Text
+
+## Dialogue (26 strings, all the Japanese text there is) - verified
+
+- **Where:** file `003151`-`004092` = `$00:B151`-`$00:C092`, 26 strings back to back, no gaps. List with box, scene and pointers: `strings.tsv`. Table: `tbl/jp.tbl`. Test: `tests/test_recon.py` (coverage, byte-exact roundtrip, pointer sites).
+- **Codes:** 16-bit little-endian. High byte not `FF`: font cell number (`0000`-`00FF`), numbered in order of first use in the script. High byte `FF`: control code.
+- **Font:** `$08:A000` (file `042000`), 256 cells, 1bpp, 16x16 in the sheet but 12 px wide. Cell address: `((code * 16 << 1) & $FF00) | (code * 16 & $7F)`: 8 cells per `$100` bytes, 8 bytes per 8x8 tile, lower half at `+$80`.
+- Glyph quirks: 07D is り (looks like リ), 031 is 入 and 067 人, 07E is 豪, 0C8 an anger mark drawn after ！. Cell FF is `９` in `９時` but also stands where ゲ belongs in `C019` (「つづきは９ームを買っての」= ゲーム).
+
+| Code | Name in `jp.tbl` | Argument | Effect (`$1E:9054`) |
+|---|---|---|---|
+| `FFFF` | `{end}` | - | task ends |
+| `FFFE` | `{nl}` | - | next line; past the last row it scrolls the box up |
+| `FFFD n` | `{speed:2}` | word | frames per glyph (`$0DA4`; 4 = angry/fast, 8 = normal) |
+| `FFFC n` | `{wait:2}` | word | pause n ticks (`$0DC6`); Start skips |
+| `FFFB n` | `{color:2}` | word | bit plane: 0 = plane 0, 1 = plane 1, 2 = both (`$0D96`; every used string sets 2) |
+| `FFFA` | `{clear}` | - | clears the box; only in the unused test string |
+
+- **Pointers:** 16-bit, bank `$00` (the reader does `LDA $0000,y` with DB = `$00`). 27 pointers: 19 are `LDA #`/`LDY #` immediates in `$1E`/`$1F`, 8 sit in the table at `$01:8606` (after-round dialogue, by round `$0CE4`). `strings.tsv` names the operand address of each.
+- `C019` has no pointer (trial-version sign-off). Test string `$00:AD65` belongs to the task `$1E:8D58`, reached from no caller found.
+
+## Renderer (`$1E:8F50`) - verified by disassembly and ROM-read log
+
+- One glyph per `$0DA4` frames, drawn in two halves (`$8FD1` left cell; `$9299`/`$9332` right cell with a 4 px shift), 12 px advance, into the 2bpp buffer `$7E:4000`; `$8F31` queues the DMA to VRAM (`$0CC8` slot).
+- State: `$0D9E` text pointer, `$0D98` glyph offset, `$0D9A` buffer position, `$0D9C` column, `$0DA0` row, `$0DA2` pending wait/newline.
+- Box setup before starting task `$1E:8D8B`: `$0DAA` left tile (4), `$0DAC` width in tiles (`$18` = 192 px = 16 glyphs), `$0DAE` top tile, `$0DB0` height in tiles, `$0DBE` tilemap (`$5800`), `$0DC4` tiles (`$4000`).
+
+| Box | Setup | Top, height | Room |
+|---|---|---|---|
+| `5line` (cutscenes, after rounds) | `$1F:AA94` | `$0F`, `$0A` | 5 lines x 192 px |
+| `3line` (endings) | `$1F:AAD7` | `$13`, `$06` | 3 lines x 192 px |
+| `crawl` (attract story) | `$1E:A282` | `$0F`, `$0A` | 5 lines x 192 px, scrolls |
+
+Room is computed from the setup values; measure it in-game in phase 5.
+
+## ASCII text (already English) - verified on screen
+
+`$1E:8000` queues X = string, Y = VRAM word address, `$009C` = attribute; `$FF` ends, `@` prints as a blank. `$1E:8A41`-style calls draw the tall font.
+
+- Menus, HUD, GAME OVER, TIME UP, ROUND n: `$00:C093`-`C33B`. Staff roll: `$00:AE4A`-`B134` (`FE` newline). Cast roll with romanised enemy names: `$00:C46E`-`C620`. TRY NORMAL MODE: `$00:C45E`.
+- Leftover Affect PPU test menu: `$00:A886`-`AB50`, not reached in normal play (guess: no caller found).
+- Original spellings worth a decision in phase 6: `EXECUTIVE PRODUCE`, `ASSISTANT PRODUCE`, `SOUND COMPOSE`, `MONITER`.
+
+## Free space - candidates only, fill with a trap byte before use
+
+| Range | Bytes | Fill |
+|---|---|---|
+| `$00:E4B8`-`$00:FFBF` (file `0064B8`) | 6,920 | FF; same bank as the text, so 16-bit pointers still work |
+| `$17:C800`-`$17:FFFF` (file `0BC800`) | 14,336 | FF |
+| `$1E:DEEB`-`$1E:FFFF` (file `0F5EEB`) | 8,469 | FF; same bank as the renderer |
+| `$06:90D4`-`$06:9FFF` (file `0310D4`) | 3,884 | FF |
+
+The whole script is 3,906 bytes, so English at 16-bit codes needs roughly twice that; the `$00:E4B8` block plus the old range holds it. No SRAM. The ROM can also grow to 2 MiB (LoROM, header size byte `$0B`).
