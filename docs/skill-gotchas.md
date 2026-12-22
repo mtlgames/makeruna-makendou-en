@@ -11,3 +11,4 @@ One line each: the reference file it belongs in, then the fact.
 - platform-snes.md: enemies listed by map position often wake only at a screen edge, so a warp that starts on top of a boss gets an empty room: start one screen away and hold the direction.
 - emulator-qa.md: `emu.setState({["cpu.y"]=..})` in the `done` callback of `L.load_state` works, so one saved state at a print routine's entry pages every string through the real box.
 - setup.md: `setup_repo.py`'s `tools/skill.py` only prints the path; `status.json` checks run in cmd.exe (no `$(...)`), so add the "run a skill script" branch by hand.
+- pipeline.md: the Write tool strips a full-width space at a line end, so a table line `A0=<U+3000>` arrives empty. `tbl.py` only had `\s` for the ASCII space; this repo's copy adds `\S` for U+3000 (worth taking into the skill's `scripts/tbl.py`).

@@ -4,7 +4,7 @@ Two Japanese text systems: 26 dialogue strings (big font, black box) and 19 boss
 
 ## Boss speeches (19 strings, 1,250 bytes) - verified
 
-- **Where:** file `004986`-`004E67` = `$00:C986`-`$00:CE67`, back to back. List with scene and pointers: `speeches.tsv`; codes: `tools/bosstext.py`; test: `tests/test_speeches.py`.
+- **Where:** file `004986`-`004E67` = `$00:C986`-`$00:CE67`, back to back. List with scene and pointers: `speeches.tsv`; codes: `tbl/jp_speech.tbl`; test: `tests/test_speeches.py`.
 - **Codes:** one byte = tile of the BG3 page (`$2000` VRAM words, 2bpp, file `040000`): `70`-`9F` katakana, `A0`-`CF` hiragana, `D0`-`DF` small kana, ゛ ゜ as their own cell after the kana, punctuation; `30`-`5A` are the game's ASCII capitals and digits, so English capitals already print. `FF` next line, a second `FF` ends the string. Attribute `$3000` is added to each tile.
 - **Printer** `$1E:B709`: Y = string (bank `$00`), X = offset in the tilemap copy `$7F:4000`; 6 frames a character, `$14` a line, 1 while A, B or Start is held (`$1E:B750`).
 - **Bubble** `$1E:B67B` (`$2C` = columns - 1, `$2E` = rows - 1, X = offset), cleared by `$1E:B6BF`: 10 columns inside. Speeches run to 7 lines of 10 characters; the two of Mai and the round 4 mid-boss have 6-line bubbles.

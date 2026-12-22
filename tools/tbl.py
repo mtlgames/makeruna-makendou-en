@@ -1,6 +1,6 @@
 """Thingy-style table codec with control codes, hex escapes and multi-byte keys.
 
-Table lines: `XX=あ`, `XXYY=漢`, `00=\\s` (space), control codes `F0={end}`, `F1={wait:1}` (1 argument byte). Unknown bytes decode
+Table lines: `XX=あ`, `XXYY=漢`, `00=\\s` (space), `00=\\S` (full-width space), control codes `F0={end}`, `F1={wait:1}` (1 argument byte). Unknown bytes decode
 as `[XX]` and encode back, so decode -> encode is byte-exact: the basis of the extraction roundtrip test.
 
     from tbl import Table
@@ -22,7 +22,8 @@ class Table:
             if not line or line.startswith("#"):
                 continue
             key, sep, val = line.partition("=")
-            val = " " if val == r"\s" else val  # `00=\s` = space; editors and strip() eat a literal trailing space
+            # `00=\s` = space, `00=\S` = full-width space; editors and strip() eat a literal trailing one
+            val = {r"\s": " ", r"\S": "\u3000"}.get(val, val)
             if not sep or not val:
                 raise ValueError(f"table line {n}: bad entry {line!r} (write a space value as {key}=\\s)")
             code = bytes.fromhex(key)

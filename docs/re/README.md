@@ -16,4 +16,4 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | `engine.md` | tasks, game flow, WRAM map, endings | verified, guesses marked |
 | `graphics.md`, `graphics.tsv` | graphics formats, all 17 rows of Japanese drawn as graphics | verified |
 
-`tests/test_recon.py` checks the TSVs against the ROM. Tools: `tools/xref.py` (who touches an address), `tools/da65.py` (compact disassembly), `tools/gfxlists.py`, `tools/stagemap.py`, `tools/roundtitles.py`, `tools/bosstext.py` (boss speeches, every printer call), `tools/spawns.py` (enemy and boss positions), `tools/debug/warp.lua` (any scene; `survey.lua` is only for the map dumps of `stage_dump.lua`).
+`tests/test_recon.py` checks the TSVs against the ROM. Tools: `tools/romparts.py` (text and graphics out of the ROM and back in, driven by the TSVs), `tools/xref.py` (who touches an address), `tools/da65.py` (compact disassembly), `tools/gfxlists.py`, `tools/stagemap.py`, `tools/roundtitles.py`, `tools/bosstext.py` (boss speeches, every printer call), `tools/spawns.py` (enemy and boss positions), `tools/debug/warp.lua` (any scene; `survey.lua` is only for the map dumps of `stage_dump.lua`).
