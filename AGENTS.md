@@ -14,7 +14,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Paths
 - Original ROM: `rom/Makeruna! Makendou (Japan).sfc` (1 MiB LoROM, no header, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored; settings in `tools/emu-config/`). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). All three via `python -X utf8 tools/skill.py fetch_emu.py <mesen|asar|flips> --version <tag>`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/` (format set in phase 4). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md` (engine, text, graphics; lists the RE tools). Fonts and their licences: `docs/fonts.md`.
+- Text: `script/dialogue.json`, `script/speeches.json` (`jp` beside `en`; empty `en` = the build keeps the Japanese; codes in `docs/re/text.md`; `tools/extract.py` writes missing files only). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md` (engine, text, graphics; lists the RE tools). Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

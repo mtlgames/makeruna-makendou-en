@@ -1,0 +1,154 @@
+[
+ {
+  "id": "C986",
+  "ptr": "1E:B5ED",
+  "box": "bubble",
+  "scene": "round 4, mid-boss at 5DF,C0",
+  "jp": "きさまは　ニンゲン{nl}だな・・{nl}ここから　さきに{nl}すすむと　いうのなら{nl}この　マプレスを{nl}たおしてから　ゆけ！{end}",
+  "en": ""
+ },
+ {
+  "id": "C9C1",
+  "ptr": "1F:DEB5",
+  "box": "bubble",
+  "scene": "round 1, boss",
+  "jp": "ぶさいく　すぎる{nl}あなたが　しねば{nl}この　わたしが{nl}オリジナルとして{nl}みとめて　もらえるわ{nl}だから　しょうぶ{nl}してね。{end}",
+  "en": ""
+ },
+ {
+  "id": "CA06",
+  "ptr": "1F:DF53",
+  "box": "bubble",
+  "scene": "round 2, boss",
+  "jp": "あなたの　ような{nl}チャラチャラした{nl}コに　いてつく　にほ{nl}んかいは　にあわない{nl}この　こぶしで{nl}エンカの　こころを{nl}おしえて　あげるわ{end}",
+  "en": ""
+ },
+ {
+  "id": "CA4E",
+  "ptr": "1E:B628",
+  "box": "bubble",
+  "scene": "round 2, Mai at the start",
+  "jp": "いままで　ゆきなん{nl}か　ふってなかったの{nl}に・・{nl}この　くらいエンカも{nl}ようかいの{nl}しわざ　かしら・・{end}",
+  "en": ""
+ },
+ {
+  "id": "CA85",
+  "ptr": "1F:DFE9",
+  "box": "bubble",
+  "scene": "round 3, boss",
+  "jp": "なぜ　ニンゲンの{nl}くせに　みずの{nl}なかで　いきが{nl}つづくギョ{nl}でも　キンギョの{nl}このオレには　かてん{nl}ギョギョギョ！{end}",
+  "en": ""
+ },
+ {
+  "id": "CACD",
+  "ptr": "1E:B663",
+  "box": "bubble",
+  "scene": "round 3, Mai at the start",
+  "jp": "この　みずの{nl}なかを　ぬけて{nl}ゆけばちかみち{nl}なんだけど・・{nl}ええい　かんがえて{nl}いる　ヒマは　ないわ{end}",
+  "en": ""
+ },
+ {
+  "id": "CB07",
+  "ptr": "1F:E10A",
+  "box": "bubble",
+  "scene": "round 4, boss",
+  "jp": "ニンゲンたちに{nl}そまつに　された{nl}キカイのうらみ{nl}このオレサマが{nl}ハラサデ{nl}おくものか・・！{end}",
+  "en": ""
+ },
+ {
+  "id": "CB3A",
+  "ptr": "1F:E193",
+  "box": "bubble",
+  "scene": "round 5, boss",
+  "jp": "ホオッホッホッ{nl}ああ　まぶしいのオ{nl}ワシは　たいようは{nl}にがてや　さかい{nl}あたりをクロうさせて{nl}もらいまっせえ{end}",
+  "en": ""
+ },
+ {
+  "id": "CB75",
+  "ptr": "1F:E225",
+  "box": "bubble",
+  "scene": "round 6, boss",
+  "jp": "あなた　けんどうを{nl}おやりに　なるのね{nl}でも　テニスで{nl}このわたしに　いど{nl}もう　なんて　ひゃく{nl}まんねんは　はやくっ{nl}てよ！{end}",
+  "en": ""
+ },
+ {
+  "id": "CBBA",
+  "ptr": "1F:E2B0",
+  "box": "bubble",
+  "scene": "round 7, last boss",
+  "jp": "にんげんごとき{nl}が、ここまでやる{nl}とは・・{nl}きさまとは　せいせい{nl}どうどうと{nl}たたかいたくなった{nl}こい　まけんどう！{end}",
+  "en": ""
+ },
+ {
+  "id": "CBFD",
+  "ptr": "1F:E31B",
+  "box": "bubble",
+  "scene": "round 7, last boss beaten once",
+  "jp": "なにイイイイ・・・・{nl}このわたしが{nl}まけるなんて・・・・{nl}・・・・・・・・・・{nl}・・・・・・・・・・{nl}・・・・・・・・・・{nl}なあんちゃって！{end}",
+  "en": ""
+ },
+ {
+  "id": "CC46",
+  "ptr": "1F:E370",
+  "box": "bubble",
+  "scene": "round 7, last boss's second form",
+  "jp": "じつは　わたしは{nl}いのちを　ふたつもっ{nl}ているのだ　どう{nl}だ　いがいな　て{nl}んかい　だろう・・{nl}もういちどせいせい{nl}どうどうと　こい{end}",
+  "en": ""
+ },
+ {
+  "id": "CC93",
+  "ptr": "-",
+  "box": "bubble",
+  "scene": "no code points to it (unused)",
+  "jp": "うおおおお・・　これ{nl}で　かった　つもり{nl}か　にんげんが{nl}みがってなことを{nl}つづけるかぎり{nl}かならずおれたちは{nl}ふっかつするぞ・・{end}",
+  "en": ""
+ },
+ {
+  "id": "CCDE",
+  "ptr": "1F:DEC7",
+  "box": "bubble",
+  "scene": "round 7, rematch 1",
+  "jp": "ざんねんだったわ{nl}ね　あなたたちと{nl}ちがって　わたしら{nl}ようかいは　そう{nl}かんたんには{nl}しなないのよ{end}",
+  "en": ""
+ },
+ {
+  "id": "CD15",
+  "ptr": "1F:DF65",
+  "box": "bubble",
+  "scene": "round 7, rematch 2",
+  "jp": "にんげんたちを{nl}おいだし　ようかい{nl}てんごくを　つくる{nl}ためなら・・{nl}わたしは　どんな{nl}くろうにも　たえて{nl}みせるわ！{end}",
+  "en": ""
+ },
+ {
+  "id": "CD56",
+  "ptr": "1F:DFFB",
+  "box": "bubble",
+  "scene": "round 7, rematch 3",
+  "jp": "こんどこそ　おまえ{nl}を　たおして　この{nl}まちを　みずびた{nl}しに　するギョ{nl}みずをえたサカナの{nl}こわさを　おもいしれ{nl}ギョギョギョ！{end}",
+  "en": ""
+ },
+ {
+  "id": "CDA1",
+  "ptr": "1F:E11C",
+  "box": "bubble",
+  "scene": "round 7, rematch 4",
+  "jp": "おまえの　わざは{nl}すべて　インプッ{nl}トした・・　これで{nl}おまえの　かてる{nl}かくりつは{nl}なくなった・・！{end}",
+  "en": ""
+ },
+ {
+  "id": "CDDA",
+  "ptr": "1F:E1A5",
+  "box": "bubble",
+  "scene": "round 7, rematch 5",
+  "jp": "ホウホウ　これいじ{nl}ょう　あかるなったら{nl}まいるなあ・・　そや{nl}さかい　ボチボチ{nl}ほんきを　ださせて{nl}もらいまっせえ{end}",
+  "en": ""
+ },
+ {
+  "id": "CE1A",
+  "ptr": "1F:E237",
+  "box": "bubble",
+  "scene": "round 7, rematch 6",
+  "jp": "しゅくめいのライバ{nl}ルに　であえて　わ{nl}たくしの　ちは　あつ{nl}く　もえて　おります{nl}わ・・　でも　かつ{nl}のは　わたくしに　き{nl}まって　おりますわ！{end}",
+  "en": ""
+ }
+]

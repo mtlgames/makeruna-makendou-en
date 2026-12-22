@@ -9,7 +9,7 @@ from pathlib import Path
 from tbl import Table
 
 ROM = (Path(__file__).resolve().parents[1] / "rom" / "Makeruna! Makendou (Japan).sfc").read_bytes()
-CHARS = {k[0]: c for k, c in Table.load(Path(__file__).resolve().parents[1] / "tbl" / "jp_speech.tbl").dec.items()}
+CHARS = {k[0]: c for k, c in Table.load(Path(__file__).resolve().parents[1] / "tbl" / "jp_speech.tbl").dec.items() if len(k) == 1}
 SPEECH = 0xC986, 0xCE68  # bank $00: 18 speeches back to back
 SAY = 0x1EB709
 PRINTERS = {0x1E8000: 0xA2, 0x008A14: 0xA0, 0x008A41: 0xA0, SAY: 0xA0}  # routine -> opcode loading the string

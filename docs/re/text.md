@@ -2,6 +2,10 @@
 
 Two Japanese text systems: 26 dialogue strings (big font, black box) and 19 boss speeches (8x8 kana, speech bubble; missed in phase 1, found in phase 2).
 
+Both are in `script/` (`tools/extract.py`, test `tests/test_script.py`). There, a speech kana and its ゛/゜ cell are one character (two-byte keys in `jp_speech.tbl`); `speeches.tsv` keeps them apart, one character per cell.
+
+**No other Japanese text - verified 2026-12-23** by a scan of the whole ROM (nothing is compressed): dialogue openers and word runs, runs of 8x8 kana as bytes and as tilemap words, and code operands that point into either block. Left over: graphics noise and the unused test string `$00:AD65`. No operand points into the middle of a string.
+
 ## Boss speeches (19 strings, 1,250 bytes) - verified
 
 - **Where:** file `004986`-`004E67` = `$00:C986`-`$00:CE67`, back to back. List with scene and pointers: `speeches.tsv`; codes: `tbl/jp_speech.tbl`; test: `tests/test_speeches.py`.

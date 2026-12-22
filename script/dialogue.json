@@ -1,0 +1,210 @@
+[
+ {
+  "id": "B151",
+  "ptr": "1E:A29B",
+  "box": "crawl",
+  "scene": "attract story (title idle)",
+  "jp": "{color:0200}{speed:0800}　　剣野　舞（つるぎの　まい）{nl}{nl}　　　水準に満たない学力も{nl}はねのける程の剣道の腕を買われ、{nl}　　　　　名門私立高校、{nl}美我破波羅（うつくしがははら）{nl}　　　　　学園に入学。{wait:0600}{nl}{nl}　　　しかし喜びもつかの間、{nl}　そこには大きな誤算があった。{nl}　　　　　彼女の家は、{nl}　　とんでもね～山奥なのだ。{wait:0600}{nl}{nl}　こうして舞の片道５時間に及ぶ{nl}　「通学旅行」生活が始まった。{wait:0600}{nl}{nl}　　　　　　…が！{nl}彼女の剣道の腕に目をつけたのは{nl}　　美我破波羅学園だけでは{nl}　　　　なかったのだ…！！{wait:0F00}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B34D",
+  "ptr": "1F:A54D",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0800}舞　「行ってきまぁーす！{wait:0300}{nl}父　「おうっ。熊に気をつけてな！{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B3A5",
+  "ptr": "1F:A590",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0400}？？「剣野　舞、１６才か。う～む{nl}　　　彼女からは普通の人間と違う{nl}　　　何かを感じるぞ！{wait:0600}{nl}？？「……これは{nl}　　　使えるかもしれん……。{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B44D",
+  "ptr": "1F:A656 1F:A7EE",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0400}{wait:0600}舞　「ムッ、殺気！！{wait:0600}{nl}　　　いや、妖気か！？{wait:0300}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B49B",
+  "ptr": "1F:A6B0",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0800}？？「ハッハッハッハッ{wait:0600}{nl}{speed:0400}　　　さすがですね。{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B4E5",
+  "ptr": "1F:A708",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0800}？？「あなたのご先祖様を{nl}　　　調べさせていただきましたが{nl}　　　かなりの剣豪のようですね。{wait:0900}{nl}{nl}{speed:0400}舞　「あなたは誰！？{wait:0900}{nl}{nl}{speed:0800}？？「私は妖怪刑事。{nl}　　　愛称はドロさんです……。{nl}　　　よく私の気配に気づきました{wait:0900}{nl}{nl}舞　「よ…妖怪が私に何の用なのよ{nl}{nl}ドロ「実はあなたに、{nl}　　　逃げ出した妖怪の逮捕を{nl}　　　手伝って頂きたいのですが。{nl}{nl}{speed:0400}舞　「なんで私がそんな事{nl}　　　せにゃならんワケ！{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B69B",
+  "ptr": "1F:A718",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0800}ドロ「…私には関係ない…{nl}　　　身勝手な人間達の考え方が{wait:0600}{nl}　　　今日の乱開発ブームを生み…{wait:0900}{nl}{nl}ドロ「ひいてはその土地に{nl}　　　封印されていた妖怪達を{nl}　　　目覚めさせて{nl}　　　しまったのですよ。{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B77F",
+  "ptr": "1F:A7F4",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0400}舞　「だったら{nl}　　　アンタが捕まえなさいョ！{nl}　　　刑事なんでしょ！{nl}{nl}{speed:0800}ドロ「数が多くて私だけでは{nl}　　　どうにもならないんですよ…{wait:0900}{nl}{nl}{speed:0400}舞　「だいたい妖怪と{nl}　　　戦った事なんてないっての！{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B869",
+  "ptr": "1F:A883",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0800}ドロ「それならご心配なく。{nl}　　　この魔剣像があれば、{nl}　　　持主のパワーを無限に{nl}　　　ひき出すことができます。{wait:0900}{nl}{nl}ドロ「今こそ魔剣道となって{nl}　　　妖怪を退治するのです。{wait:0900}{nl}{nl}ドロ「いそがないと、{nl}　　　怪奇ゾーンと化したこの辺は{nl}　　　永久に通れなくなりますョ…{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "B995",
+  "ptr": "1F:A912",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0400}舞　（じょ、冗談じゃないわ！💢{nl}　　　９時までに学校に{nl}　　　つかないと遅刻なのに、{nl}　　　これ以上時間が伸びたら…）{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BA29",
+  "ptr": "1F:A950",
+  "box": "5line",
+  "scene": "opening",
+  "jp": "{color:0200}{speed:0800}舞　「わかったわ！{nl}　　　妖怪退治でもなんでも{nl}　　　やってやろうじゃないの！{wait:0900}{nl}{nl}ドロ「ありがたや～～っ！{nl}　　　　（これで危ない仕事を{nl}　　　　　しなくてすんだ……。）{wait:0900}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BAF1",
+  "ptr": "01:8606",
+  "box": "5line",
+  "scene": "after round 1",
+  "jp": "{color:0200}{speed:0800}{nl}ドロ「よくやりました。{wait:0600}でも、{nl}　　　本当の戦いはこれからです。{nl}　　　がんばってくださいョ。{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BB63",
+  "ptr": "01:8608 01:8614",
+  "box": "5line",
+  "scene": "after round 2",
+  "jp": "{color:0200}{speed:0800}{nl}舞　「こんな所で手こずっては{nl}　　　いられないわ！{nl}　　　単位がかかってるんだから！{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BBC9",
+  "ptr": "01:860A",
+  "box": "5line",
+  "scene": "after round 3",
+  "jp": "{color:0200}{speed:0800}{nl}ドロ「水の中も泳げたんですか？{nl}　　　知らなかった……。{wait:0600}{nl}舞　「やればできるもんネ！{nl}　　　けっこー燃えてきたわ！{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BC51",
+  "ptr": "01:860C",
+  "box": "5line",
+  "scene": "after round 4",
+  "jp": "{color:0200}{speed:0800}ドロ「これから先に出てくる妖怪は{nl}　　　私の調書にも{nl}　　　載ってないんですよ。{nl}舞　「ここまで来たら{nl}　　　後にはひけないわ！{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BCE1",
+  "ptr": "01:860E",
+  "box": "5line",
+  "scene": "after round 5",
+  "jp": "{color:0200}{speed:0800}{nl}舞　「まだまだ朝めし前よ！{nl}　　　ついでに、ぜ～んぶ妖怪を{nl}　　　退治してみせるわ。{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BD47",
+  "ptr": "01:8610",
+  "box": "5line",
+  "scene": "after round 6",
+  "jp": "{color:0200}{speed:0800}{nl}ドロ「まだご無事でしたか！？{nl}　　　じゃ、これからも{nl}　　　がんばってくださいネ{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BDA9",
+  "ptr": "1F:A106",
+  "box": "3line",
+  "scene": "ending, clock < 8:45",
+  "jp": "{color:0200}{speed:0800}ドロ「よくやったぞ魔剣道！{nl}　　　これで君も立派な妖怪刑事だ{wait:0600}{nl}舞　「なるか！そんなモン！{wait:0F00}{end}",
+  "en": ""
+ },
+ {
+  "id": "BE13",
+  "ptr": "1F:A0FB",
+  "box": "3line",
+  "scene": "ending 8:45-9:00, clock odd",
+  "jp": "{color:0200}{speed:0800}舞　「あ～ん、{nl}　　　間にあったハズなのにィ！{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BE51",
+  "ptr": "1F:A0F3",
+  "box": "3line",
+  "scene": "ending 8:45-9:00, clock even",
+  "jp": "{color:0200}{speed:0800}舞　「こっ……これって{nl}　　　一応セーフよね……！？{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BE95",
+  "ptr": "1F:A0E8",
+  "box": "3line",
+  "scene": "bad ending, clock & 3 = 0",
+  "jp": "{color:0200}{speed:0800}舞「…超遅刻的完全留年決定也！？{wait:0F00}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BEC5",
+  "ptr": "1F:A0E3",
+  "box": "3line",
+  "scene": "bad ending, clock & 3 = 1",
+  "jp": "{color:0200}{speed:0800}舞　「こっ……ここまで来て{nl}　　　そんな！？{wait:0900}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BF01",
+  "ptr": "1F:A0DE",
+  "box": "3line",
+  "scene": "bad ending, clock & 3 = 2",
+  "jp": "{color:0200}{speed:0800}舞　「すっ……全てが{nl}　　　灰になってゆく……。{wait:0900}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "BF41",
+  "ptr": "1F:A0D9",
+  "box": "3line",
+  "scene": "bad ending, clock & 3 = 3",
+  "jp": "{color:0200}{speed:0800}舞　「変な妖怪刑事のおかげで{nl}　　　今までの努力が水の泡と{nl}　　　きえて行くんだわ。{wait:0900}{end}",
+  "en": ""
+ },
+ {
+  "id": "BFA3",
+  "ptr": "01:8612",
+  "box": "5line",
+  "scene": "after round 7 on levels above the first, clock <= 9:00",
+  "jp": "{color:0200}{speed:0800}{nl}ドロ「この次は……{wait:0F00}　あなたに{nl}　　　頼むかもしれませんよ。{nl}　　　ハッハッハッハッ……。{wait:0F00}{nl}{nl}{nl}{nl}{nl}{end}",
+  "en": ""
+ },
+ {
+  "id": "C019",
+  "ptr": "-",
+  "box": "5line",
+  "scene": "unused (trial-version sign-off)",
+  "jp": "{color:0200}{speed:0800}ドロ「今回はここまでです…{wait:0F00}{nl}舞　「つづきは９ームを買っての{nl}　　　おたのしみ！{wait:0C00}{nl}　　　じゃあね～！{wait:0F00}{nl}{end}",
+  "en": ""
+ }
+]

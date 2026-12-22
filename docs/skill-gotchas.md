@@ -12,3 +12,5 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md: `emu.setState({["cpu.y"]=..})` in the `done` callback of `L.load_state` works, so one saved state at a print routine's entry pages every string through the real box.
 - setup.md: `setup_repo.py`'s `tools/skill.py` only prints the path; `status.json` checks run in cmd.exe (no `$(...)`), so add the "run a skill script" branch by hand.
 - pipeline.md: the Write tool strips a full-width space at a line end, so a table line `A0=<U+3000>` arrives empty. `tbl.py` only had `\s` for the ASCII space; this repo's copy adds `\S` for U+3000 (worth taking into the skill's `scripts/tbl.py`).
+- pipeline.md: a font with ゛/゜ in their own cell needs no code: two-byte table keys (`A6D9=が`) make `tbl.py` read kana + mark as one character and still roundtrip, so glossary terms match.
+- setup.md: a `tools/check.py` that runs `batches.py lint` as soon as `script/` exists blocks every commit from phase 4 until the last string is translated; run `batches.py check` until phase 6 passes.
