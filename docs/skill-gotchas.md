@@ -21,4 +21,8 @@ One line each: the reference file it belongs in, then the fact.
 - graphics.md: sprite art lies in 16x16 blocks, so a picture's tiles are not next to each other in the ROM: match each 8x8 cell of a shot against the whole sprite bank (colour 0 = don't care) before writing down a range; the recon range missed 2 of 8 tiles.
 - graphics.md: vertical signs 16 px wide: three short words stacked ("NO / WAY / OUT") in 3 px capitals read better than one word turned or stacked letter by letter.
 - setup.md: on a script of 45 strings a translator batch is overhead; one session translates, and one review brief that covers both the line review and the story pass is enough.
+- graphics.md: outlined letters need more space between them than inside them: with 1 px of outline between letters and 2 px of counter, reviewers read "RUNA!" as "PUNA!". Leave one background pixel between the outlines.
+- platform-snes.md: an 8x8 font with 7-row capitals on 8-pixel lines makes tails touch the next line; cut the capitals to 6 rows (drop the first of two equal rows, a dozen letters by hand).
+- emulator-qa.md: a warp hook that forces a win keeps winning after its scene is reached (`HOLD`): switch it off there, or the next round's title and win call overlap and reviewers report it.
+- emulator-qa.md: `inkbox.py --ink` also counts scenery in the text's exact colour (a bus-stop sign); keep the rect clear of it.
 - pipeline.md: `boxes.py` counts a header line in TEXT.tsv as a string: start it with `#`.

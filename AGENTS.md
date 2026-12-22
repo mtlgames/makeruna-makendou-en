@@ -9,6 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/makendou_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/makendou_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 6000 --smoke` (ends itself once the scene shows; scenes: `tools/debug/scenes.tsv`, string pages: scenes `viewer` and `speeches`; never ask the user to play to a scene)
 - States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/makendou_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8 --var FAST=1` (every scene from a cold boot with a proof shot; after code, font or graphics changes)
+- QA tour:  `python -X utf8 tools/tour.py` (all scenes, string pages and long sequences into `work/qa/tour`; includes the States run; `--jp` = original ROM, done once; then `qa_gate.py init`, `todo`, `vqa.py`: `docs/visual-qa-brief.md`)
 - Marker:   `python -X utf8 tools/marker.py` -> build/marker.sfc (every string = its id at full box width); width gate: `python -X utf8 tools/widthgate.py`
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

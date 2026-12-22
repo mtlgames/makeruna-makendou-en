@@ -40,9 +40,24 @@ def dialogue_bins():
     return bytes(advance for advance, _ in font), b"".join(bytes(cell) for _, cell in font)
 
 
+DROP = {"?": 3, "$": 1, "&": 5, "0": 2, "2": 5, "3": 2, "4": 0, "E": 2, "F": 2, "K": 1, "S": 2, "k": 1}
+
+
+def bubble():
+    """The bubble font with its seven-row letters cut to six: lines are 8 pixels apart, and a tail would touch the next one.
+    The row that goes is the first of two equal ones, or DROP's."""
+    out = []
+    for code, (_, cell) in zip(ASCII, load("bubble", 8, 7)):
+        if cell[0]:
+            k = next((k for k in range(6) if cell[k] == cell[k + 1]), DROP.get(chr(code), 3))
+            cell = [0, *cell[:k], *cell[k + 1:]]
+        out.append(cell)
+    return out
+
+
 def bubble_tiles():
     """2bpp tiles in the kana tiles' colours: ink 3 on paper 2."""
-    return b"".join(bytes(b for row in cell for b in (row, 0xFF)) for _, cell in load("bubble", 8, 7))
+    return b"".join(bytes(b for row in cell for b in (row, 0xFF)) for cell in bubble())
 
 
 def width(text):

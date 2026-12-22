@@ -33,7 +33,7 @@
   "max": 20,
   "scene": "round 2, Mai at the start",
   "jp": "いままで　ゆきなん{nl}か　ふってなかったの{nl}に・・{nl}この　くらいエンカも{nl}ようかいの{nl}しわざ　かしら・・{end}",
-  "en": "It wasn't snowing{nl}until just now...{nl}Is this gloomy enka{nl}music some yokai's{nl}doing, too...?{end}"
+  "en": "It wasn't snowing{nl}until just now...{nl}Is some yokai behind{nl}this gloomy enka{nl}music, too...?{end}"
  },
  {
   "id": "CA85",
@@ -141,7 +141,7 @@
   "max": 20,
   "scene": "round 7, rematch 3",
   "jp": "こんどこそ　おまえ{nl}を　たおして　この{nl}まちを　みずびた{nl}しに　するギョ{nl}みずをえたサカナの{nl}こわさを　おもいしれ{nl}ギョギョギョ！{end}",
-  "en": "This time I'll beat{nl}you and flood this{nl}whole town, glub!{nl}Behold the terror of{nl}a fish in his{nl}element!{nl}Glub glub glub!{end}"
+  "en": "This time I'll beat{nl}you and flood this{nl}whole town, glub!{nl}Behold the terror{nl}of a goldfish in{nl}his true element!{nl}Glub glub glub!{end}"
  },
  {
   "id": "CDA1",
@@ -159,7 +159,7 @@
   "max": 20,
   "scene": "round 7, rematch 5",
   "jp": "ホウホウ　これいじ{nl}ょう　あかるなったら{nl}まいるなあ・・　そや{nl}さかい　ボチボチ{nl}ほんきを　ださせて{nl}もらいまっせえ{end}",
-  "en": "Hoo hoo! Any more of{nl}this light'll do me{nl}in... So I reckon{nl}it's about time I{nl}got serious!{end}"
+  "en": "Hoo hoo! If it gets{nl}any brighter, I'm{nl}done for... So I{nl}reckon it's about{nl}time I got serious!{end}"
  },
  {
   "id": "CE1A",

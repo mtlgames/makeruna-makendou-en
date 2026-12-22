@@ -1,6 +1,6 @@
 -- Debug tool: from a cold boot, land on any scene of tools/debug/scenes.tsv, or page any string through the game's box.
 --   emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='boss3'" --frames 9000 --smoke
---   options, each --var NAME=1: GOD (HP pinned), FAST (instant text); LEVEL=0..3; HOLD=N (run N frames past the scene)
+--   options, each --var NAME=1: GOD (HP pinned), FAST (instant text); LEVEL=0..3; HOLD=N (run N frames past the scene); ROLL=0|1 (staff roll mode)
 -- String viewer: scene "viewer" shows every string of docs/re/strings.tsv (columns id, box, pointer_sites) that has a
 -- pointer, or only VIEW='B34D BA29', one shot per page: vw_<id>_<page>.png
 --   emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='viewer'" --var "VIEW='B34D'" --frames 30000 --sheet
@@ -127,7 +127,7 @@ if s.finish then
   -- the win pose waits for the camera to reach its target, which moves for ever on round 5's cable car
   L.on_exec(0x1F9AA3, 0x1F9AA3, function() w16(0x1335, r16(0x1333)); w16(0x133B, r16(0x1339)) end)
   L.on_exec(0x1F823E, 0x1F823E, function()
-    if not carded then return end
+    if not carded or reached then return end -- with HOLD, the next round is played, not won
     if s.clock then w16(0x1317, s.clock) end
     w16(0x148A, s.finish == "win" and 0x40 or 0)
     if s.finish == "over" then w16(0x0CE6, 0) end
@@ -204,9 +204,8 @@ local function strings(path)
   if #list == 0 then error("viewer: no strings") end
   return list
 end
--- the row's string address; logged as TEXT for textcover.py
 local function show(row)
-  L.log(string.format("TEXT %06X id %s f%d", row.addr, row.id, L.frame))
+  L.log(string.format("VIEW %06X id %s f%d", row.addr, row.id, L.frame))
   return row.addr
 end
 if SCENE == "viewer" then
@@ -272,6 +271,14 @@ for _, a in ipairs({ 0x1E8FD1, 0x1EDEEB }) do L.on_exec(a, a, function() drawn =
 for _, a in ipairs({ PAUSE, SCROLL, FINISH }) do
   L.on_exec(a, a, function() if drawn or SCENE == "viewer" then on_page(a) end end)
 end
+-- Text the game itself opens, for textcover.py: box text at $0D9E, bubble text in Y (the viewers' own picks don't count)
+if SCENE ~= "viewer" and SCENE ~= "speeches" then
+  local function log_text(addr) L.log(string.format("TEXT %06X f%d", addr, L.frame)) end
+  L.on_exec(0x1E8D8C, 0x1E8D8C, function() log_text(r16(0x0D9E)) end)
+  L.on_exec(0x1EB70A, 0x1EB70A, function() log_text(emu.getState()["cpu.y"]) end)
+end
+-- ROLL=0 or 1: the staff roll scrolls, or goes page by page (the game alternates)
+if ROLL then L.on_exec(0x1F810A, 0x1F810A, function() w16(0x0DD0, ROLL) end) end
 -- TRAP="00E4B8-00FFBF 1EDEEB-1EFFFF": log every read of these CPU ranges (is the free space free?)
 for lo, hi in (type(TRAP) == "string" and TRAP or ""):gmatch("(%x+)%-(%x+)") do
   L.on_read(tonumber(lo, 16), tonumber(hi, 16), function(a) L.log(string.format("TRAP read %06X f%d", a, L.frame)) end)

@@ -44,7 +44,7 @@ Rounds 1 and 4 share one layout row (`$00:C163`).
 
 | Row | English | Note |
 |---|---|---|
-| logo | MAKERUNA! MAKENDO | the original's sword, burning orb and eyes kept; new tilemap in place, at most 256 different tiles (251 used); palette by cell: `gfx.logo_palette` |
+| logo | MAKERUNA! MAKENDO | the original's sword, burning orb and eyes kept; new tilemap in place, at most 256 different tiles (244 used); MAKE / RUNA! upright with background between the letters (leaning and closer together, RUNA! read as "PUNA!"); palette by cell: `gfx.logo_palette` |
 | round1 | Might Makes Makendo! | 勝てば官軍 is "might makes right" |
 | round2 | Hardcore Enka! Do I Sea Japan!? | keeps the 日本かい / 日本海 pun |
 | round3 | Mai-day! Mai-day on the Seabed! | the pun on 舞 |

@@ -176,14 +176,14 @@ FLAME = [(64, 13), (68, 9), (72, 8), (76, 7), (80, 6), (84, 5), (88, 4), (92, 3)
 MAKENDO = [("M", 56, 31, 22, 107), ("A", 77, 50, 27, 104), ("K", 104, 28, 20, 108), ("E", 124, 35, 16, 104),
            ("N", 140, 27, 20, 108), ("D", 160, 33, 18, 104), ("O", 178, 26, 19, 107)]  # letter, x, top, width, bottom
 CYAN = {  # letters 27 high for MAKE / RUNA!: "repeat row .."
-    "M": "3 ###...### 2 ####.#### 5 ######### 3 ###.#.### 14 ###...###",
-    "A": "2 ..###.. 3 .#####. 9 ###..## 5 ####### 8 ###..##",
-    "K": "6 ###..### 3 ###.###. 3 ######.. 3 #####... 3 ######.. 3 ###.###. 6 ###..###",
-    "E": "5 ####### 6 ###.... 5 ######. 6 ###.... 5 #######",
-    "R": "2 #####.. 3 ####### 6 ###..## 3 ####### 3 #####.. 10 ###..##",
-    "U": "21 ###..## 3 ####### 3 .#####.",
-    "N": "4 ###..### 4 ####.### 7 ######## 4 ###.#### 8 ###..###",
-    "!": "18 ### 4 ... 5 ###",
+    "M": "3 ##...## 3 ###.### 6 ####### 5 ##.#.## 10 ##...##",
+    "A": "2 .###. 3 ##### 8 ##.## 3 ##### 11 ##.##",
+    "K": "7 ##..## 3 ##.##. 2 ####.. 3 ###... 2 ####.. 3 ##.##. 7 ##..##",
+    "E": "3 ##### 9 ##... 3 ####. 9 ##... 3 #####",
+    "R": "2 ####. 3 ##### 6 ##.## 2 ##### 4 ####. 10 ##.##",
+    "U": "22 ##.## 3 ##### 2 .###.",
+    "N": "5 ##..## 4 ###.## 6 ###### 4 ##.### 8 ##..##",
+    "!": "18 ## 4 .. 5 ##",
 }
 OVER_A = 9# the orb and the eyes move right this far, onto the A
 
@@ -209,13 +209,12 @@ def logo():
 
     for c, x, top, width, bottom in MAKENDO:
         letters("Shojumaru", c, x, top, width, bottom - top, 0, lambda x, y: next(c for end, c in FLAME if y < end))
-    for text, x, top in (("MAKE", 5, 36), ("RUNA!", 1, 68)):
+    for text, x, top in (("MAKE", 8, 36), ("RUNA!", 1, 68)):
         for c in text:
             spec = CYAN[c].split()
             rows = [row for n, row in zip(spec[::2], spec[1::2]) for _ in range(int(n))]
-            paint([(x + i + (26 - j) // 6, top + j) for j, row in enumerate(rows) for i, on in enumerate(row) if on == "#"],
-                  lambda x, y: 3)  # leaning like the sword
-            x += len(rows[0]) + 1
+            paint([(x + i, top + j) for j, row in enumerate(rows) for i, on in enumerate(row) if on == "#"], lambda x, y: 3)
+            x += len(rows[0]) + 3  # background shows between the outlines, else R's leg reads as part of U
     for part in (orb(old), eyes(old)):
         paint([(x + OVER_A, y) for x, y in part], lambda x, y: old[y][x - OVER_A])
     paint(sword(old), lambda x, y: old[y][x])

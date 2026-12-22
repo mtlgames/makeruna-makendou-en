@@ -6,7 +6,7 @@
   "max": 192,
   "scene": "attract story (title idle)",
   "jp": "{color:0200}{speed:0800}　　剣野　舞（つるぎの　まい）{nl}{nl}　　　水準に満たない学力も{nl}はねのける程の剣道の腕を買われ、{nl}　　　　　名門私立高校、{nl}美我破波羅（うつくしがははら）{nl}　　　　　学園に入学。{wait:0600}{nl}{nl}　　　しかし喜びもつかの間、{nl}　そこには大きな誤算があった。{nl}　　　　　彼女の家は、{nl}　　とんでもね～山奥なのだ。{wait:0600}{nl}{nl}　こうして舞の片道５時間に及ぶ{nl}　「通学旅行」生活が始まった。{wait:0600}{nl}{nl}　　　　　　…が！{nl}彼女の剣道の腕に目をつけたのは{nl}　　美我破波羅学園だけでは{nl}　　　　なかったのだ…！！{wait:0F00}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": "{color:0200}{speed:0800}            Mai Tsurugino{nl}{nl}     Her grades were hopeless,{nl}    but her kendo was so good{nl}   that a famous private school,{nl}    Utsukushigahahara Academy,{nl}         let her in anyway.{wait:0600}{nl}{nl}   But her joy was short-lived.{nl}         She had overlooked{nl}   one big problem: her house is{nl}    waaay up in the mountains.{wait:0600}{nl}{nl}  So began Mai's \"school trips\":{nl}  a five-hour commute each way.{wait:0600}{nl}{nl}                ...But!{nl}    Utsukushigahahara Academy{nl}     wasn't the only one with{nl}  an eye on her kendo skills...!!{wait:0F00}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
+  "en": "{color:0200}{speed:0800}          Mai Tsurugino{nl}{nl}    Her grades were hopeless,{nl}    but her kendo was so good{nl}  that a famous private school,{nl}   Utsukushigahahara Academy,{nl}        let her in anyway.{wait:0600}{nl}{nl}   But her joy was short-lived.{nl}       She had overlooked{nl}  one big problem: her house is{nl}   waaay up in the mountains.{wait:0600}{nl}{nl}  So began Mai's \"school trips\":{nl}  a five-hour commute each way.{wait:0600}{nl}{nl}             ...But!{nl}    Utsukushigahahara Academy{nl}    wasn't the only one with{nl}  an eye on her kendo skills...!!{wait:0F00}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B34D",
@@ -69,7 +69,7 @@
   "max": 192,
   "scene": "opening",
   "jp": "{color:0200}{speed:0400}舞　「だったら{nl}　　　アンタが捕まえなさいョ！{nl}　　　刑事なんでしょ！{nl}{nl}{speed:0800}ドロ「数が多くて私だけでは{nl}　　　どうにもならないんですよ…{wait:0900}{nl}{nl}{speed:0400}舞　「だいたい妖怪と{nl}　　　戦った事なんてないっての！{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}",
-  "en": "{color:0200}{speed:0400}Mai: Then go catch 'em{nl}yourself!{nl}You're a detective, right!?{nl}{nl}{speed:0800}Doro: There are too many{nl}for me to handle alone...{wait:0900}{nl}{nl}{speed:0400}Mai: Besides, I've never{nl}fought a yokai in my life!{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
+  "en": "{color:0200}{speed:0400}Mai: Then go catch 'em yourself!{nl}You're a detective, right!?{nl}{nl}{speed:0800}Doro: There are too many{nl}for me to handle alone...{wait:0900}{nl}{nl}{speed:0400}Mai: Besides, I've never{nl}fought a yokai in my life!{wait:0900}{speed:0800}{nl}{nl}{nl}{nl}{nl}{nl}{end}"
  },
  {
   "id": "B869",
@@ -177,7 +177,7 @@
   "max": 192,
   "scene": "ending 8:45-9:00, clock even",
   "jp": "{color:0200}{speed:0800}舞　「こっ……これって{nl}　　　一応セーフよね……！？{wait:0F00}{nl}{end}",
-  "en": "{color:0200}{speed:0800}Mai: Th-this...{nl}This counts as safe, right...!?{wait:0F00}{nl}{end}"
+  "en": "{color:0200}{speed:0800}Mai: Th-this...{nl}This counts as on time, right...!?{wait:0F00}{nl}{end}"
  },
  {
   "id": "BE95",
