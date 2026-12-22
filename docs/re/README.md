@@ -12,7 +12,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| `text.md`, `strings.tsv`, `speeches.tsv` | encoding, control codes, renderers, boxes, all 26 dialogue strings and 19 boss speeches with pointers, ASCII text, free space | verified; free space and box room are candidates |
+| `text.md`, `strings.tsv`, `speeches.tsv` | encoding, control codes, renderers, boxes, all 26 dialogue strings and 19 boss speeches with pointers, ASCII text, the English engine's hooks, free space | verified; two free ranges are candidates |
 | `engine.md` | tasks, game flow, WRAM map, endings | verified, guesses marked |
 | `graphics.md`, `graphics.tsv` | graphics formats, all 17 rows of Japanese drawn as graphics | verified |
 

@@ -1,0 +1,8 @@
+# The boxes English text lands in, measured on the marker build (tools/marker.py). Gate: tools/widthgate.py.
+# px: 192 pixels a line, checked by tools/batches.py with the font's widths; the box scrolls, so lines are not limited.
+# stored: 20 characters a line; bubble7 shows 7 lines, bubble6 shows 6, one page each (tools/batches.py ROWS).
+crawl	px	192	docs/boxes/crawl.png	attract story, 5 lines visible
+5line	px	192	docs/boxes/5line.png	opening, after rounds
+3line	px	192	docs/boxes/3line.png	endings
+bubble7	stored	20	docs/boxes/bubble7.png	bosses
+bubble6	stored	20	docs/boxes/bubble6.png	Mai at the start of rounds 2 and 3, round 4's mid-boss

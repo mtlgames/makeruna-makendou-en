@@ -13,7 +13,7 @@ Both are in `script/` (`tools/extract.py`, test `tests/test_script.py`). There, 
 - **Printer** `$1E:B709`: Y = string (bank `$00`), X = offset in the tilemap copy `$7F:4000`; 6 frames a character, `$14` a line, 1 while A, B or Start is held (`$1E:B750`).
 - **Bubble** `$1E:B67B` (`$2C` = columns - 1, `$2E` = rows - 1, X = offset), cleared by `$1E:B6BF`: 10 columns inside. Speeches run to 7 lines of 10 characters; the two of Mai and the round 4 mid-boss have 6-line bubbles.
 - **Pointers:** 18 `LDY #` immediates before each `JSL $1E:B709`. `CC93` has none and is unused.
-- **Sizes:** 10 x 7 characters is tight for English: phase 5 decides between a bigger bubble, several pages or a narrow font.
+- **English:** the bubble is 20 columns wide ("English engine" below).
 - `python -X utf8 tools/bosstext.py --calls` lists all 134 printer calls; every other string they load is ASCII or HUD tiles.
 
 ## Dialogue (26 strings) - verified
@@ -47,7 +47,23 @@ Both are in `script/` (`tools/extract.py`, test `tests/test_script.py`). There, 
 | `3line` (endings) | `$1F:AAD7` | `$13`, `$06` | 3 lines x 192 px |
 | `crawl` (attract story) | `$1E:A282` | `$0F`, `$0A` | 5 lines x 192 px, scrolls |
 
-Room is computed from the setup values; measure it in-game in phase 5.
+Room was measured in the game with the marker build: `docs/boxes.tsv`, shots in `docs/boxes/`.
+
+## English engine (`asm/text.asm`, phase 5) - verified in the emulator
+
+- **Dialogue:** a code `$0120`-`$017E` is an ASCII letter (`4101` = A in the file), drawn proportionally by the hook; `$0000`-`$00FF` still draw the Japanese glyphs, so both languages build side by side. Two letters a step, so English takes as long as Japanese. In an English line `$0D9C` holds the pen in pixels instead of the column. A letter past 192 px starts a new line (mid-word: `batches.py` refuses such lines). Always colour 3, whatever `{color}` says.
+- **Speeches:** one byte = ASCII + `$50`, in tiles `$70`-`$CE`, where the kana were. So all speeches are English or none; the build refuses a mix. The bubble grows from 10 to 20 columns to the left (round 2's Mai: both ways) and the tail stays; 4 frames a character instead of 6.
+- **Text room:** each block first, then `$00:E4C0`-`$00:FFBF` (`SPARE` in `tools/romparts.py`). Every pointer is rewritten; the two unused strings have none.
+
+| Hook | Replaces | Does |
+|---|---|---|
+| `$1E:906D` | `LDA $0D9C` | `Latin`: English letters; a Japanese code goes back to `$9070` |
+| `$1E:B67B` | `LDA #$30E6` | `BubbleBox`: wider bubble, start moved left |
+| `$1E:B6C0` | `LDA #$0000` | `BubbleClear`: clears the wider area |
+| `$1E:B70A` | `JSR $B727` | `BubbleLine`: text start moved left |
+| `$1E:B735` | `LDA #$0006` | frames a character |
+
+New code, widths and glyphs: `$1E:DEEB` on, 1.9 KB. No game code jumps between the bytes of a hook (each is one instruction).
 
 ## ASCII text (already English) - verified on screen
 
@@ -57,13 +73,13 @@ Room is computed from the setup values; measure it in-game in phase 5.
 - PAD TEST screen (`$1E:8275`, from CONFIGURATION): strings at `$00:A9C5`-`AB50`, verified on screen (scene `cfg_pad`). The rest of the leftover Affect test menu (`$00:A886`-`A9C4`) has no caller found (guess).
 - Original spellings worth a decision in phase 6: `EXECUTIVE PRODUCE`, `ASSISTANT PRODUCE`, `SOUND COMPOSE`, `MONITER`.
 
-## Free space - candidates only, fill with a trap byte before use
+## Free space
 
-| Range | Bytes | Fill |
+| Range | Bytes | State |
 |---|---|---|
-| `$00:E4B8`-`$00:FFBF` (file `0064B8`) | 6,920 | FF; same bank as the text, so 16-bit pointers still work |
-| `$17:C800`-`$17:FFFF` (file `0BC800`) | 14,336 | FF |
-| `$1E:DEEB`-`$1E:FFFF` (file `0F5EEB`) | 8,469 | FF; same bank as the renderer |
-| `$06:90D4`-`$06:9FFF` (file `0310D4`) | 3,884 | FF |
+| `$00:E4C0`-`$00:FFBF` (file `0064C0`) | 6,912 | verified, holds text. The FFs at `$E4B8`-`$E4BA` are not free: they end the wave table `$1E:D7A7` copies in rounds 3 and 7, the cast and staff rolls |
+| `$1E:DEEB`-`$1E:FFFF` (file `0F5EEB`) | 8,469 | verified, holds `asm/text.asm` |
+| `$17:C800`-`$17:FFFF` (file `0BC800`) | 14,336 | FF, candidate |
+| `$06:90D4`-`$06:9FFF` (file `0310D4`) | 3,884 | FF, candidate |
 
-The whole script is 3,906 bytes, so English at 16-bit codes needs roughly twice that; the `$00:E4B8` block plus the old range holds it. No SRAM. The ROM can also grow to 2 MiB (LoROM, header size byte `$0B`).
+Verified = no read by the original game in any of the 103 scenes (`warp.lua` with `TRAP='00E4B8-00FFBF ..'`; the same run logged the reads of both fonts). Do that before using a candidate: a table can end in FF bytes. No SRAM. The ROM can also grow to 2 MiB (LoROM, header size byte `$0B`).

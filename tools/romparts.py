@@ -2,11 +2,14 @@
 
     parts = unpack(rom); new = repack(rom, parts)   # parts unchanged -> new == rom (tests/test_identity.py)
 
-Text goes back to back from the block's start and every pointer site gets the string's new address. Lists: docs/re/*.tsv."""
+Text goes back to back from the block's start, then on into SPARE; every pointer site gets the string's new address.
+Lists: docs/re/*.tsv."""
+import re
 from pathlib import Path
 
+import fonts
 from bps import snes_checksum
-from tbl import Table
+from tbl import TOKEN, Table
 from tiles import SIZE, decode, encode
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +17,9 @@ BLOCKS = {  # name: (first byte, end, table, list); all in bank $00, which the r
     "dialogue": (0x3151, 0x4093, "jp.tbl", "strings.tsv"),
     "speeches": (0x4986, 0x4E68, "jp_speech.tbl", "speeches.tsv"),
 }
+SPARE = (0x64C0, 0x7FC0)  # unused FF bytes in bank $00; the FFs before it end a wave table (docs/re/text.md "Free space")
+KANA_TILES = 0x40700  # 8x8 kana of the speech font, tile $70 on; the English speeches put ASCII there
+LETTERS = [c for c in fonts.ASCII if chr(c) not in "{}[]"]  # those four are markup in script/
 
 
 def rows(name):
@@ -35,7 +41,7 @@ def spans(row):
 
 
 def owned():
-    """Every (first byte, end) that repack writes, header checksum included."""
+    """Every (first byte, end) that repack writes when nothing is translated, header checksum included."""
     for lo, hi, _, tsv in BLOCKS.values():
         yield lo, hi
         yield from ((at, at + 2) for r in rows(tsv) for at in sites(r))
@@ -44,10 +50,31 @@ def owned():
     yield 0x7FDC, 0x7FE0
 
 
+def table(name, english=False):
+    """Dialogue has room for both languages in one table; speeches have one byte a character, so one or the other."""
+    lines = (ROOT / "tbl" / BLOCKS[name][2]).read_text(encoding="utf-8").splitlines()
+    if name == "dialogue":
+        return Table(lines + [f"{c:02X}01=" + (chr(c) if c > 0x20 else r"\s") for c in LETTERS])
+    if english:
+        return Table(["FF={nl}", "FFFF={end}"] + [f"{0x50 + c:02X}=" + (chr(c) if c > 0x20 else r"\s") for c in LETTERS])
+    return Table(lines)
+
+
+def is_english(name, texts):
+    """True if the speeches are in English. They share their tiles with the kana, so a mix can't be built."""
+    if name != "speeches":
+        return False
+    plain = [TOKEN.sub("", t) for t in texts]
+    latin, japanese = any(re.search("[A-Za-z]", t) for t in plain), any(re.search("[^ -~]", t) for t in plain)
+    if latin and japanese:
+        raise ValueError("speeches: some English, some Japanese; the build needs all of them in one language")
+    return latin
+
+
 def unpack(rom):
     """{block: {string id: text}} plus "gfx": {row id: [one list of 64 colour indices per tile]}."""
-    parts = {name: {r["id"]: Table.load(ROOT / "tbl" / tbl).decode(rom, int(r["file"], 16))[0] for r in rows(tsv)}
-             for name, (_, _, tbl, tsv) in BLOCKS.items()}
+    parts = {name: {r["id"]: table(name).decode(rom, int(r["file"], 16))[0] for r in rows(tsv)}
+             for name, (_, _, _, tsv) in BLOCKS.items()}
     parts["gfx"] = {}
     for r in rows("graphics.tsv"):
         fmt = f"snes{r['bpp']}"
@@ -56,18 +83,25 @@ def unpack(rom):
 
 
 def repack(rom, parts):
-    rom = bytearray(rom)
-    for name, (lo, hi, tbl, tsv) in BLOCKS.items():
-        table, pos = Table.load(ROOT / "tbl" / tbl), lo
+    rom, spare = bytearray(rom), SPARE[0]
+    for name, (lo, hi, _, tsv) in BLOCKS.items():
+        english, pos = is_english(name, parts[name].values()), lo
+        codes = table(name, english)
         for r in rows(tsv):
-            raw = table.encode(parts[name][r["id"]])
-            if pos + len(raw) > hi:
-                raise ValueError(f"{name}: string {r['id']} ends {pos + len(raw) - hi} bytes past the block")
-            rom[pos:pos + len(raw)] = raw
-            for at in sites(r):
-                rom[at:at + 2] = (pos | 0x8000).to_bytes(2, "little")
-            pos += len(raw)
+            raw = codes.encode(parts[name][r["id"]])
+            if pos + len(raw) <= hi:
+                at, pos = pos, pos + len(raw)
+            else:
+                at, spare = spare, spare + len(raw)
+            if spare > SPARE[1]:
+                raise ValueError(f"{name}: string {r['id']} ends {spare - SPARE[1]} bytes past the spare room")
+            rom[at:at + len(raw)] = raw
+            for site in sites(r):
+                rom[site:site + 2] = (at | 0x8000).to_bytes(2, "little")
         rom[pos:hi] = b"\xff" * (hi - pos)
+        if english:
+            tiles = fonts.bubble_tiles()
+            rom[KANA_TILES:KANA_TILES + len(tiles)] = tiles
     for r in rows("graphics.tsv"):
         fmt, tiles = f"snes{r['bpp']}", iter(parts["gfx"][r["id"]])
         for lo, hi in spans(r):

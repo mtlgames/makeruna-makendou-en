@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
-from romparts import BLOCKS, owned, repack, rows, sites, unpack  # noqa: E402
+from romparts import BLOCKS, SPARE, owned, repack, rows, sites, unpack  # noqa: E402
 
 ROM = (ROOT / "rom" / "Makeruna! Makendou (Japan).sfc").read_bytes()
 
@@ -37,8 +37,11 @@ def test_edited_string_moves_the_rest_and_their_pointers(name):
 
 
 @pytest.mark.parametrize("name", BLOCKS)
-def test_text_past_the_block_is_refused(name):
-    parts = unpack(ROM)
-    parts[name][rows(BLOCKS[name][3])[0]["id"]] += "{nl}"
-    with pytest.raises(ValueError, match="past the block"):
+def test_text_past_the_block_goes_to_the_spare_room_or_is_refused(name):
+    parts, (*_, last) = unpack(ROM), rows(BLOCKS[name][3])
+    parts[name][last["id"]] = "{nl}" + parts[name][last["id"]]
+    new, size = repack(ROM, parts), int(last["bytes"])
+    assert ROM[int(last["file"], 16):][:size] in new[SPARE[0]:SPARE[0] + size + 2]
+    parts[name][last["id"]] = "{nl}" * SPARE[1]
+    with pytest.raises(ValueError, match="past the spare room"):
         repack(ROM, parts)

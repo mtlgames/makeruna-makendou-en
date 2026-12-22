@@ -33,7 +33,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+import fonts
+
+ROOT =Path(__file__).resolve().parents[1]
 TL = ROOT / "work/tl"
 SCRIPT = ROOT / "script"
 GLOSSARY = ROOT / "glossary.md"
@@ -139,15 +141,30 @@ def lines(en):
 
 
 def width(line, entry):
-    """One line's width: replace with pixel widths from the measured font for VWF text (per entry["box"])."""
-    return len(line.encode()) if WIDTH_UNIT == "bytes" else len(line)
+    """Pixels in the dialogue boxes, characters in the speech bubbles (docs/boxes.tsv)."""
+    if entry.get("box") in PX:
+        return fonts.width("".join(c if encodable(c) else "W" for c in line))
+    return len(line)
+
+
+PX = {"crawl", "5line", "3line"}  # boxes with the proportional font; they scroll, so any number of lines
+ROWS = {"bubble7": 7, "bubble6": 6}  # speech bubbles show one page
+TAIL = re.compile(r"(?:\{[^}]*\})*$")
 
 
 def width_problems(entry, en):
-    """Over the box's real limit; add lines per page here when boxes have a page limit."""
+    """Over the box's real limit, or an ending that would leave the box in another state than the Japanese."""
+    out = []
     if entry.get("max") and max(width(line, entry) for line in lines(en)) > entry["max"]:
-        return [f"over the {entry['max']} limit"]
-    return []
+        out.append(f"over the {entry['max']} limit")
+    if (box := entry.get("box")) in ROWS:
+        if len(lines(en)) > ROWS[box]:
+            out.append(f"{len(lines(en))} lines, the bubble has {ROWS[box]}")
+        if "{nl}{nl}" in en or "{nl}{end}" in en:
+            out.append("empty line: it ends the speech")
+    elif box in PX and TAIL.search(en)[0] != TAIL.search(entry["jp"])[0]:
+        out.append(f"must end with the JP's codes {TAIL.search(entry['jp'])[0]} (its line breaks empty the box)")
+    return out
 
 
 def story(synopsis):
@@ -175,7 +192,7 @@ def encodable(char):
     if _glyphs is None:
         _glyphs = {line.split("=", 1)[1] for t in TABLES for line in (ROOT / t).read_text(encoding="utf-8").splitlines()
                    if "=" in line and not line.startswith("#")}
-    return " " <= char <= "~" or char in _glyphs
+    return " " <= char <= "~" and char not in "{}[]" or char in _glyphs
 # ---- end of ADAPTER ----
 
 

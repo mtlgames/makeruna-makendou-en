@@ -1,8 +1,8 @@
 -- Debug tool: from a cold boot, land on any scene of tools/debug/scenes.tsv, or page any string through the game's box.
 --   emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='boss3'" --frames 9000 --smoke
 --   options, each --var NAME=1: GOD (HP pinned), FAST (instant text); LEVEL=0..3; HOLD=N (run N frames past the scene)
--- String viewer: scene "viewer" shows every string of STRINGS (default docs/re/strings.tsv: columns id, box, and addr
--- when it differs from id), or only VIEW='B34D C019', one shot per page: vw_<id>_<page>.png
+-- String viewer: scene "viewer" shows every string of docs/re/strings.tsv (columns id, box, pointer_sites) that has a
+-- pointer, or only VIEW='B34D BA29', one shot per page: vw_<id>_<page>.png
 --   emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='viewer'" --var "VIEW='B34D'" --frames 30000 --sheet
 -- All steps hang on the game's own code (poll points, task starts), never on frame counts, so longer text can't break
 -- them. A scene is reached when its `at` code has run; SCENE_OK also needs the RAM flag of scenes.tsv.
@@ -175,7 +175,9 @@ if s.say then
   local saying = false
   L.on_exec(s.say, s.say, function() saying = true end)
   L.on_exec(0x1EB750, 0x1EB750, function() w16(0x0086, 0x0080) end)
-  L.on_exec(0x1EB726, 0x1EB726, function() if saying then land("speech done") end end)
+  L.on_exec(0x1EB726, 0x1EB726, function()
+    if saying and not reached then L.shot("speech.png"); land("speech done") end -- Mai's bubbles close at once
+  end)
 end
 if s.skip_cast then L.on_read(0x078E35, 0x078E38, function() return 0xFF end) end -- the roll's first row reads as its end mark
 if s.skip_staff then L.on_exec(0x1FA247, 0x1FA247, function() w16(0x0018, 0) end) end
@@ -191,7 +193,12 @@ local function strings(path)
     if not head then head = cells
     elseif line ~= "" then
       for i, name in ipairs(head) do row[name] = cells[i] end
-      if type(VIEW) ~= "string" or (" " .. VIEW .. " "):find(" " .. row.id .. " ", 1, true) then list[#list + 1] = row end
+      -- the address comes from the ROM being run, as the build moves strings; the two strings without a pointer are unused
+      local bank, at = row.pointer_sites:match("(%x+):(%x+)")
+      local site = bank and tonumber(bank .. at, 16)
+      row.addr = site and (emu.read(site, emu.memType.snesMemory) | emu.read(site + 1, emu.memType.snesMemory) << 8)
+      if not site then L.log("no pointer to " .. row.id .. ": skipped")
+      elseif type(VIEW) ~= "string" or (" " .. VIEW .. " "):find(" " .. row.id .. " ", 1, true) then list[#list + 1] = row end
     end
   end
   if #list == 0 then error("viewer: no strings") end
@@ -199,9 +206,8 @@ local function strings(path)
 end
 -- the row's string address; logged as TEXT for textcover.py
 local function show(row)
-  local addr = tonumber(row.addr or row.id, 16) & 0xFFFF
-  L.log(string.format("TEXT %06X id %s f%d", addr, row.id, L.frame))
-  return addr
+  L.log(string.format("TEXT %06X id %s f%d", row.addr, row.id, L.frame))
+  return row.addr
 end
 if SCENE == "viewer" then
   local list = strings(STRINGS or "docs/re/strings.tsv")
@@ -262,9 +268,13 @@ end
 if FAST or SCENE == "viewer" then L.on_exec(0x1E923E, 0x1E923E, function() w16(0x0DC6, 1) end) end -- skip pauses
 L.on_exec(0x1E8D8C, 0x1E8D8C, function() -- a task starts one byte after the address given ($8D8B)
  boxes = boxes + 1; drawn = false end)
-L.on_exec(0x1E8FD1, 0x1E8FD1, function() drawn = true end)
+for _, a in ipairs({ 0x1E8FD1, 0x1EDEEB }) do L.on_exec(a, a, function() drawn = true end) end -- Japanese, English glyph
 for _, a in ipairs({ PAUSE, SCROLL, FINISH }) do
   L.on_exec(a, a, function() if drawn or SCENE == "viewer" then on_page(a) end end)
+end
+-- TRAP="00E4B8-00FFBF 1EDEEB-1EFFFF": log every read of these CPU ranges (is the free space free?)
+for lo, hi in (type(TRAP) == "string" and TRAP or ""):gmatch("(%x+)%-(%x+)") do
+  L.on_read(tonumber(lo, 16), tonumber(hi, 16), function(a) L.log(string.format("TRAP read %06X f%d", a, L.frame)) end)
 end
 if s.at then
   L.on_exec(s.at, s.at, function()

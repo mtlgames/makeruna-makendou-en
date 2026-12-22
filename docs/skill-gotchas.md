@@ -14,3 +14,7 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md: the Write tool strips a full-width space at a line end, so a table line `A0=<U+3000>` arrives empty. `tbl.py` only had `\s` for the ASCII space; this repo's copy adds `\S` for U+3000 (worth taking into the skill's `scripts/tbl.py`).
 - pipeline.md: a font with ゛/゜ in their own cell needs no code: two-byte table keys (`A6D9=が`) make `tbl.py` read kana + mark as one character and still roundtrip, so glossary terms match.
 - setup.md: a `tools/check.py` that runs `batches.py lint` as soon as `script/` exists blocks every commit from phase 4 until the last string is translated; run `batches.py check` until phase 6 passes.
+- pipeline.md: a run of FF bytes that looks free can start with the end of a table: log reads of the candidate range over every scene (`warp.lua` `TRAP`) on the original ROM, with a known-used range in the same run as proof that the hook fires. Here a 512-byte wave table ended in three FFs.
+- pipeline.md: a string viewer that takes addresses from the ROM's own pointers instead of the extraction list works on every build, moved text included.
+- emulator-qa.md: a speech box the game closes at once is gone in the state's final shot; take a shot at the "text complete" hook too.
+- pipeline.md: `boxes.py` counts a header line in TEXT.tsv as a string: start it with `#`.

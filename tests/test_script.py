@@ -46,10 +46,13 @@ def test_no_text_outside_the_script():
 def test_dump_keeps_english_and_the_build_text_prefers_it(tmp_path):
     assert len(dump(ROM, tmp_path)) == len(BLOCKS)
     entries = load("speeches", tmp_path)
-    entries[0]["en"] = "HALT{end}"
+    entries[0]["en"] = "Halt!{end}"
     (tmp_path / "speeches.json").write_text(json.dumps(entries), encoding="utf-8")
     assert dump(ROM, tmp_path) == []
     built = texts(tmp_path)["speeches"]
-    assert built[entries[0]["id"]] == "HALT{end}" and built[entries[1]["id"]] == entries[1]["jp"]
+    assert built[entries[0]["id"]] == "Halt!{end}" and built[entries[1]["id"]] == entries[1]["jp"]
+    for e in entries:  # the speeches build in one language only
+        e["en"] = "Halt!{end}"
+    (tmp_path / "speeches.json").write_text(json.dumps(entries), encoding="utf-8")
     lo = BLOCKS["speeches"][0]
-    assert repack(ROM, unpack(ROM) | texts(tmp_path))[lo:lo + 6] == b"HALT\xff\xff"
+    assert repack(ROM, unpack(ROM) | texts(tmp_path))[lo:lo + 7] == bytes(ord(c) + 0x50 for c in "Halt!") + b"\xff\xff"
