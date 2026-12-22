@@ -2,22 +2,23 @@
 
     python -X utf8 tools/release.py --version 1.0 [--force] [--skip-tour]
 
-Stops at the first failure: build, tests, smoke, jp_left, qa_gate on every work/qa/**/manifest.tsv, textcover, boxes,
-docs/polish.md all ticked, README.md filled in, debug off, patch, re-apply to the clean original, patchaudit (no
+Stops at the first group with a failure: build; tests, smoke, jp_left, jp_speech, textcover and qa_gate on every
+work/qa/**/manifest.tsv (at once); boxes, docs/polish.md all ticked, README.md filled in, debug off; then patch, re-apply to the clean original, patchaudit (no
 original data in the patch), zip (patch + README).
 Copied from the skill's assets/release.py: fill in the CONFIG section; the rest is shared.
 """
-import argparse, filecmp, glob, hashlib, os, re, shutil, subprocess, sys, tempfile, zipfile, zlib
+import argparse, filecmp, glob, hashlib, os, re, shutil, subprocess, sys, tempfile, time, zipfile, zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = [sys.executable, "-X", "utf8"]
 
 # ---- CONFIG: this game's files and commands (paths from the repo root) ----
-GAME = "Game_EN"              # release/Game_EN_v1.0.bps, release/Game_EN_v1.0.zip
-ORIGINAL = "rom/game.sfc"     # the clean dump; rom.sha1 pins it. Several discs: a list of each disc's .bin
-BUILT = "build/game_en.sfc"   # the playable patched image; stays in build/ for the user (a list, in ORIGINAL's order)
-ZIP_README = "README.md"      # the README that goes in the zip (filled in, like the repo's); {VERSION}, {BASE},
+GAME = "Makeruna_Makendo_EN"  # release/Makeruna_Makendo_EN_v1.0.bps, release/Makeruna_Makendo_EN_v1.0.zip
+ORIGINAL = "rom/Makeruna! Makendou (Japan).sfc"  # the clean dump; rom.sha1 pins it. Several discs: a list of each disc's .bin
+BUILT = "build/makendou_en.sfc"  # the playable patched image; stays in build/ for the user (a list, in ORIGINAL's order)
+ZIP_README = "docs/release/README.md"  # the README that goes in the zip (filled in, like the repo's); {VERSION}, {BASE},
                               # {PATCHED} in it become the version and the original's and the build's size, CRC32, SHA-1
 XDELTA = "xdelta3"            # for discs, NDS and images over 16 MiB: path from the repo root, or on PATH;
                               # "xdelta3" also finds fetch_emu.py's tools/xdelta3/xdelta3-<version>.exe
@@ -26,14 +27,16 @@ MAX_CARRY_MB = 16             # what a patch may carry of its own (patchaudit.py
 # Command lists run from the repo root; "{scripts}" becomes the skill's scripts/ folder. None = not filled in yet
 # (fails); [] = this game has no such step (skipped, and said so).
 STEPS = {
-    "build": None,      # PY + ["build.py"]
-    "tests": None,      # PY + ["tools/check.py"]
-    "smoke": None,      # PY + ["{scripts}/emu.py", BUILT, "--out", "work/qa/release-smoke", "--route", "tools/routes/boot.txt", "--smoke"]
-    "jp_left": None,    # PY + ["{scripts}/jp_left.py", BUILT, "--orig", ORIGINAL, "--tbl", "tbl/jp.tbl", "--known", "docs/jp_kept.txt"]
-    "textcover": None,  # PY + ["{scripts}/textcover.py", "work/qa/cover", "build/strings.tsv", "--waive", "docs/text_unshown.tsv"]
-    "boxes": None,      # PY + ["{scripts}/boxes.py", "build/text.tsv", "docs/boxes.tsv"]
-    "debug_off": None,  # a command that exits 1 when the debug tool is compiled into BUILT
-    "finalize": [],     # SNES: PY + ["{scripts}/bps.py", "snes-checksum", BUILT] (checksum in the release, not the build)
+    "build": PY + ["build.py"],
+    "tests": PY + ["tools/check.py"],
+    "smoke": PY + ["{scripts}/emu.py", BUILT, "--out", "work/qa/release-smoke", "--route", "tools/routes/boot.txt", "--smoke"],
+    # the readers of both text systems take their strings from bank $00 only (docs/re/text.md)
+    "jp_left": PY + ["{scripts}/jp_left.py", BUILT, "--orig", ORIGINAL, "--tbl", "tbl/jp.tbl", "--range", "0-7FFF", "--known", "docs/jp_kept.txt"],
+    "jp_speech": PY + ["{scripts}/jp_left.py", BUILT, "--orig", ORIGINAL, "--tbl", "tbl/jp_speech.tbl", "--range", "4986-4E67", "--range", "64C0-7C7F"],
+    "textcover": PY + ["tools/tour.py", "--check"],  # textcover.py on the last tour, and the round titles centred
+    "boxes": PY + ["tools/widthgate.py"],
+    "debug_off": [],    # tools/debug/*.lua runs in the emulator, nothing is built in (romdiff in tests/test_english.py)
+    "finalize": [],     # build.py writes the checksum
 }
 # ---- end of CONFIG ----
 
@@ -190,16 +193,23 @@ def main(argv=None):
     from skill import SCRIPTS
     scripts = SCRIPTS.replace("\\", "/")
 
-    chain = [(n, lambda s, n=n: run(n, s)) for n in ("build", "tests", "smoke", "jp_left")]
-    chain += [("qa_gate", tour)] if not a.skip_tour else []
-    chain += [(n, lambda s, n=n: run(n, s)) for n in ("textcover", "boxes")]
-    chain += [("polish", polish), ("readme", readme), ("debug_off", lambda s: run("debug_off", s)),
-              ("finalize", lambda s: run("finalize", s))]
-    for name, step in chain:
-        print(f"== {name}", flush=True)
-        err = step(scripts)
-        if err:
-            sys.exit(f"release stopped at {name}: {err}")
+    def steps(*names):
+        return [(n, lambda s, n=n: run(n, s)) for n in names]
+
+    def timed(name, step):
+        start, err = time.time(), step(scripts)
+        print(f"== {name}: {'FAILED' if err else 'ok'}, {time.time() - start:.0f} s", flush=True)
+        return err and f"{name}: {err}"
+
+    # each group's steps run at once; boxes waits for tests, which write the same build/boxes_text.tsv
+    for group in (steps("build"),
+                  steps("tests", "smoke", "jp_left", "jp_speech", "textcover") + ([] if a.skip_tour else [("qa_gate", tour)]),
+                  steps("boxes", "debug_off") + [("polish", polish), ("readme", readme)],
+                  steps("finalize")):
+        with ThreadPoolExecutor() as pool:
+            failed = [e for e in pool.map(lambda s: timed(*s), group) if e]
+        if failed:
+            sys.exit("release stopped at " + "; ".join(failed))
 
     out_dir.mkdir(exist_ok=True)
     pairs, patches = images(), []

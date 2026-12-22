@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: not started (phases 0 to 8 passed). Last build: all English, text and graphics; every scene of `tools/debug/scenes.tsv` reached from a cold boot (2026-12-23).
+- **Phase:** 9. Release: passed, all phases done. `release/Makeruna_Makendo_EN_v1.0.zip` is built and verified, not published: that is the user's call. Last build (sha1 `72c2d5fe`): all English, text and graphics; every scene of `tools/debug/scenes.tsv` reached from a cold boot (2026-12-23).
 - **Done:** recon (`docs/re/`), debug tool (`tools/debug/warp.lua`, 103 scenes), identity build (`tools/romparts.py`), English text engine (`asm/text.asm`, notes in `docs/re/text.md`), marker build and width gate.
 - **Phase 6, translation:** all 45 strings (26 dialogue, 19 speeches) in English, read by an independent reviewer in 2 to 3 rounds until `ok`; its notes are ticked in `docs/polish.md`. Brief: `docs/reviewer-brief.md`. After a text edit: `batches.py chapters`, `qa_gate.py init`, review the changed chapter again.
 - **Phase 6, graphics:** all 17 rows redrawn (table "English redraws" in `docs/re/graphics.md`): drawn by `tools/draw_gfx.py` into `gfx/*.txt`, put in by the build (`tools/gfx.py`), already seen in the game. Round titles got 28 columns (hooks in `asm/text.asm`).
@@ -11,8 +11,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Machine checks (`tour.py --check`): the 7 round titles centred within 2 px; all 43 strings that have a pointer shown by a scene of their own, the string viewers not counted.
   - Freeze check (`freeze.py work/states --route-str "8 right;30 -;8 a;90 -"`, run on the build before the last three bubble texts): 97 of 110 states react; the other 13 are test screens and fades. 12 of them do the same on the original; the 13th, `open10`, goes on to round 1 with a longer hold.
   - Stress saves don't apply: no saves, names, items or lists; the game's only numbers (clock, lives, points) use the original's font and code.
-  - Not covered: rounds played from start to end with real input (phase 9's playtest), real hardware.
-- **Next, phase 9:** `tools/release.py` is still the skill's template to fill in (`status.json` too: write its check with a real version); playtest brief and agent playtests of every round; README with the base ROM's hashes; screenshots for the project page. After any change to text, code or graphics: `tour.py`, `qa_gate.py init .. --build`, `todo`, `vqa.py`; sheets with unchanged pixels keep their verdict.
+- **Phase 9:** `tools/release.py` filled in (gates run at once). Full tour run again on the release build: all 253 sheets pixel-identical to reviewed ones. Agent playtests of all 7 rounds with real input, round 1 from a cold boot, round 7 to the title after the staff roll: no text bugs; 4 remarks and one question ruled in `docs/bugs.md`. Both READMEs written (`README.md`, `docs/release/README.md` for the zip), 4 page screenshots.
+  - Not covered: real hardware; play without the health cheat (`tools/debug/god.lua`); levels other than the default played through.
+- **Next:** nothing open. To publish, the user makes the GitHub release from the zip. After any change to text, code or graphics: `tour.py`, `qa_gate.py init .. --build`, `todo`, `vqa.py`; sheets with unchanged pixels keep their verdict.
   Shots after a run: `work/states/*.png`, string pages in `work/states/_run/viewer` and `speeches`.
 - **After code moves:** `warp.lua` hooks code addresses (`$1E:DEEB` = `DrawLetter` among them); if one moves, its scene fails in the States run. Bank `$1E` has about 320 bytes left after the round titles.
 - **Open bugs:** none.

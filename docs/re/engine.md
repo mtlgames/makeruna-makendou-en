@@ -13,7 +13,7 @@ Cooperative scheduler: `$00:8508` starts a task (`$2A` = bank, A = stack, X = ad
 | `$0CD8` | level (0 easy, 1 normal, 2 hard, 3 maniac: order from the menu strings, not each tested) |
 | `$0CDC` | start round, copied to `$0CE4` at `$1F:810A`. The game's hidden options screen SPECIAL PRESENTS (`$1E:AAC5`: stock, round, credit) sets it: on the main menu press X Y A B X Y A B Start (`$01:81E4`, read by `$1E:AA8B`); scene `secret` |
 | `$0CE4` | round, 0-6 |
-| `$0CE2` / `$0CDA` | HP / full HP |
+| `$0CE2` / `$0CDA` | knockdowns left / full (guess; read 2 / 2 while the HEALTH gauge moved, so not the gauge). Pinned, no life is lost |
 | `$0CE6` | lives left |
 | `$1317` | clock, BCD `HHMM`; start values per round at `$01:81C8`; `$1500` or later = game over |
 | `$131D` | attract demo running |

@@ -26,3 +26,7 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md: a warp hook that forces a win keeps winning after its scene is reached (`HOLD`): switch it off there, or the next round's title and win call overlap and reviewers report it.
 - emulator-qa.md: `inkbox.py --ink` also counts scenery in the text's exact colour (a bus-stop sign); keep the rect clear of it.
 - pipeline.md: `boxes.py` counts a header line in TEXT.tsv as a string: start it with `#`.
+- pipeline.md: `assets/release.py` runs its gates one after another; tests, smoke, jp_left, textcover and qa_gate don't depend on each other, so running them at once cut 2m26s to 1m04s (59 s of it waiting for an emulator slot). Keep steps that write the same file apart.
+- emulator-qa.md: a playtest cheat that pins "HP" can pin the wrong value (here a knockdown count): watch the gauge in the first playtest shots.
+- emulator-qa.md: parallel playtesters share the session's scratchpad: tell each to keep its probe scripts in its own session dir (one overwrote another's `probe.lua`).
+- emulator-qa.md: playtesters report short text holds as bugs; log the frames of last glyph and scroll in both ROMs before ruling (exec hooks on the box code, one run each).
