@@ -12,7 +12,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - QA tour:  `python -X utf8 tools/tour.py` (all scenes, string pages and long sequences into `work/qa/tour`; includes the States run; `--jp` = original ROM, done once; then `qa_gate.py init`, `todo`, `vqa.py`: `docs/visual-qa-brief.md`)
 - Marker:   `python -X utf8 tools/marker.py` -> build/marker.sfc (every string = its id at full box width); width gate: `python -X utf8 tools/widthgate.py`
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Makeruna! Makendou (Japan).sfc` (1 MiB LoROM, no header, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored; settings in `tools/emu-config/`). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). All three via `python -X utf8 tools/skill.py fetch_emu.py <mesen|asar|flips> --version <tag>`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
